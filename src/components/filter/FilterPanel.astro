@@ -1,6 +1,7 @@
 ---
 import { getCategories, getGames } from '../../utils/games';
 import { REFRESH_RATES, MIN_PLAYABLE_FPS } from '../../utils/criteria';
+import { BRANDS, GENERATIONS, GENERATION_LABELS } from '../../utils/brands';
 
 interface Props {
   namePrefix?: string;
@@ -101,6 +102,38 @@ const selectClass =
       ))}
     </div>
     <p class="mt-2 text-xs text-gray-400">Usado quando nenhum jogo está escolhido.</p>
+  </div>
+
+  <!-- Marca -->
+  <div>
+    <h3 class={headingClass}>Marca</h3>
+    <div class="space-y-2">
+      {BRANDS.map((brand) => (
+        <label class={optionClass}>
+          <input type="checkbox" value={brand} data-filter="brand" class="h-5 w-5 sm:h-4 sm:w-4 rounded border-gray-300 accent-[var(--color-brand-red)] dark:border-gray-600" />
+          {brand}
+        </label>
+      ))}
+    </div>
+    <p class="mt-2 text-xs text-gray-400">Nenhuma marcada: todas.</p>
+  </div>
+
+  <!-- Geração -->
+  <div>
+    <h3 class={headingClass}>Geração</h3>
+    <div class="space-y-2">
+      <label class={optionClass}>
+        <input type="radio" name={`generation-${namePrefix}`} value="" data-filter="generation" class={radioClass} checked />
+        Todas
+      </label>
+      {GENERATIONS.map((g) => (
+        <label class={optionClass}>
+          <input type="radio" name={`generation-${namePrefix}`} value={g} data-filter="generation" class={radioClass} />
+          {GENERATION_LABELS[g]}
+        </label>
+      ))}
+    </div>
+    <p class="mt-2 text-xs text-gray-400">Atual: RTX 50, RX 9000 e Arc B. Anterior: RTX 40, RX 7000 e Arc A.</p>
   </div>
 
   <!-- VRAM Mínima -->

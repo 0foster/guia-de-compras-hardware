@@ -232,3 +232,32 @@ describe('evaluate — explica a decisão em linguagem simples', () => {
     expect(all.filter((e) => !e.passes).map((e) => e.gpu.slug)).toEqual(['rtx-5070-ti', 'rtx-5080', 'rtx-5090']);
   });
 });
+
+describe('marca e geração (catálogo completo)', () => {
+  const brandsOf = (c: Criteria) => new Set(applyCriteria(full, c).map((e) => e.gpu.brand));
+
+  it('marca: só as marcas escolhidas', () => {
+    expect(brandsOf({ brands: ['AMD'] })).toEqual(new Set(['AMD']));
+    expect(brandsOf({ brands: ['AMD', 'Intel'] })).toEqual(new Set(['AMD', 'Intel']));
+    expect(applyCriteria(full, { brands: ['Intel'] }).map((e) => e.gpu.slug).sort()).toEqual(['arc-a770', 'arc-b580']);
+  });
+
+  it('geração: atual ou anterior', () => {
+    const current = applyCriteria(full, { generation: 'current' });
+    expect(current).toHaveLength(13);
+    expect(current.every((e) => ['RTX 50', 'RX 9000', 'Arc B'].includes(e.gpu.series))).toBe(true);
+    expect(applyCriteria(full, { generation: 'previous' })).toHaveLength(18);
+  });
+
+  it('combina com o monitor: AMD da geração atual em 1440p 144 Hz', () => {
+    const rec = recommend(applyCriteria(full, { brands: ['AMD'], generation: 'current', resolution: '1440p', refreshRate: 144 }));
+    expect(rec?.evaluation.gpu.brand).toBe('AMD');
+    expect(rec?.evaluation.gpu.generation).toBe('current');
+  });
+
+  it('a placa que não passa explica o motivo', () => {
+    const e = evaluate(full.gpus.find((g) => g.slug === 'rtx-4070')!, { brands: ['AMD'], generation: 'current' }, full);
+    expect(e.passes).toBe(false);
+    expect(e.reasons.map((r) => [r.key, r.ok])).toEqual([['brand', false], ['generation', false]]);
+  });
+});

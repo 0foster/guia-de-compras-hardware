@@ -18,7 +18,7 @@ import {
   type CompareGroup,
   type CompareRow,
 } from './compare';
-import { BRANDS, BRAND_INFO, sameBrand } from './brands';
+import { BRANDS, BRAND_INFO, GENERATIONS, sameBrand } from './brands';
 
 export interface CompareState {
   slugs: string[];
@@ -89,12 +89,31 @@ function renderGroups(groups: CompareGroup[], columns: number, extraCol: boolean
     .join('');
 }
 
+/** Grupos do seletor: por marca e série, geração atual primeiro (ex.: "NVIDIA RTX 50", "NVIDIA RTX 40"). */
+export function gpuGroups(catalog: Catalog): { label: string; gpus: CatalogGpu[] }[] {
+  const groups: { label: string; gpus: CatalogGpu[] }[] = [];
+  for (const brand of BRANDS) {
+    for (const generation of GENERATIONS) {
+      const series = [...new Set(catalog.gpus.filter((g) => g.brand === brand && g.generation === generation).map((g) => g.series))];
+      for (const s of series) {
+        groups.push({ label: `${brand} ${s}`, gpus: catalog.gpus.filter((g) => g.brand === brand && g.series === s) });
+      }
+    }
+  }
+  return groups;
+}
+
 function gpuOptions(catalog: Catalog, selectedSlug: string | null, taken: string[]): string {
-  return catalog.gpus
-    .map((g) => {
-      const selected = g.slug === selectedSlug ? ' selected' : '';
-      const disabled = g.slug !== selectedSlug && taken.includes(g.slug) ? ' disabled' : '';
-      return `<option value="${esc(g.slug)}"${selected}${disabled}>${esc(g.shortName)}</option>`;
+  return gpuGroups(catalog)
+    .map(({ label, gpus }) => {
+      const options = gpus
+        .map((g) => {
+          const selected = g.slug === selectedSlug ? ' selected' : '';
+          const disabled = g.slug !== selectedSlug && taken.includes(g.slug) ? ' disabled' : '';
+          return `<option value="${esc(g.slug)}"${selected}${disabled}>${esc(g.shortName)}</option>`;
+        })
+        .join('');
+      return `<optgroup label="${esc(label)}">${options}</optgroup>`;
     })
     .join('');
 }

@@ -100,6 +100,9 @@ const catalog = buildCatalog();
               <GpuCard
                 slug={gpu.slug}
                 shortName={gpu.shortName}
+                brand={gpu.brand}
+                generation={gpu.generation}
+                hasBuyLink={catalog.gpus.find((g) => g.slug === gpu.slug)?.hasBuyLink}
                 vram={gpu.vram}
                 targetResolution={gpu.targetResolution}
                 aiSummary={gpu.aiSummary}
