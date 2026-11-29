@@ -7,7 +7,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://guiadecomprashardware.com.br',
+  // Domínio próprio fica para depois (ver docs/pendencias.md); por enquanto, o endereço da Vercel.
+  site: 'https://guia-de-compras-hardware.vercel.app',
   vite: {
     plugins: [tailwindcss()]
   },

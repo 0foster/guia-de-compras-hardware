@@ -64,4 +64,14 @@ describe('renderCompare', () => {
     expect($('[data-gpu="rtx-5070"] a[rel*="sponsored"]').length).toBe(1);
     expect($('[data-gpu="rtx-5090"]').text()).toContain('Links em breve');
   });
+
+  it('mostra o aviso de afiliado da Amazon abaixo dos botões de compra', () => {
+    const $ = render(['rtx-5070', 'rtx-5090']);
+    expect($('.compare-head [data-affiliate-disclosure]').text()).toContain('Como Associado da Amazon, ganho com compras qualificadas');
+  });
+
+  it('sem nenhum link da Amazon, sem aviso', () => {
+    const $ = render(['rtx-5060-ti', 'rtx-5090']);
+    expect($('[data-affiliate-disclosure]').length).toBe(0);
+  });
 });

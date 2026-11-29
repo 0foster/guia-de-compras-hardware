@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://guiadecomprashardware.com.br/sitemap-index.xml
+Sitemap: https://guia-de-compras-hardware.vercel.app/sitemap-index.xml
