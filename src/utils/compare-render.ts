@@ -138,6 +138,9 @@ function renderHeader(gpus: CatalogGpu[], catalog: Catalog, columns: number, ext
   return `<div class="compare-head grid border-b border-gray-200 bg-white lg:sticky lg:top-16 lg:z-20 dark:border-gray-800 dark:bg-gray-950" style="${gridStyle(columns)}">
     <div class="${STICKY_COL} flex items-end px-3 py-3 text-[11px] leading-snug text-gray-400">Diferenças em % são em relação à placa de referência</div>
     ${cols}${add}
+    ${gpus.some((g) => g.buyLinks.amazon)
+      ? '<p class="px-3 pb-2 text-[11px] leading-snug text-gray-400 dark:text-gray-500" style="grid-column: 1 / -1" data-affiliate-disclosure>Como Associado da Amazon, ganho com compras qualificadas, sem custo extra para você.</p>'
+      : ''}
   </div>`;
 }
 

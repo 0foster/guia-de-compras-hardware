@@ -2,7 +2,7 @@
 
 O **Guia de Compras Hardware** é um site estático focado em ajudar consumidores a comparar as placas de vídeo NVIDIA da série RTX 50. O projeto exibe especificações, benchmarks de FPS e links afiliados para facilitar a melhor decisão de compra.
 
-O site está disponível ou será implantado no domínio: `guiadecomprashardware.com.br`.
+O site está no ar em https://guia-de-compras-hardware.vercel.app (domínio próprio fica para depois).
 
 ## Por que este projeto existe? 🤔
 
