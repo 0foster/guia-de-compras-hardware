@@ -59,6 +59,8 @@ interface RowDef {
 
 /** Valor ausente numa placa (ex.: clock base em placa AMD). */
 export const MISSING = '—';
+/** Jogo em que a placa travou no teste. */
+export const NO_DATA = 'Sem dados';
 
 const nf = (n: number) => n.toLocaleString('pt-BR');
 
@@ -166,9 +168,17 @@ export function compareGames(gpus: CatalogGpu[], catalog: Catalog, res: Resoluti
       key: category.slug,
       label: category.name,
       rows: catalog.games
-        .filter((game) => game.category === category.slug && gpus.every((g) => g.gameFps[game.slug]))
+        .filter((game) => game.category === category.slug && gpus.some((g) => g.gameFps[game.slug]))
+        // Placa que travou no jogo aparece como "Sem dados" e a linha fica sem vencedor.
         .map((game) =>
-          buildRow(game.slug, game.name, 'higher', gpus, (g) => g.gameFps[game.slug][res], (g) => formatFps(g.gameFps[game.slug][res])),
+          buildRow(
+            game.slug,
+            game.name,
+            'higher',
+            gpus,
+            (g) => g.gameFps[game.slug]?.[res] ?? NO_DATA,
+            (g) => (g.gameFps[game.slug] ? formatFps(g.gameFps[game.slug][res]) : NO_DATA),
+          ),
         ),
     }))
     .filter((group) => group.rows.length > 0);

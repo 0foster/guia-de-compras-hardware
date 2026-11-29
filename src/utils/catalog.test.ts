@@ -16,9 +16,11 @@ describe('buildCatalog', () => {
     expect(gpu.targetResolution[0]).toBe('1440p');
   });
 
-  it('has per-game FPS for all 24 games on every GPU', () => {
+  it('has per-game FPS for all 24 games on every GPU (except games it crashed in)', () => {
     for (const gpu of catalog.gpus) {
-      expect(Object.keys(gpu.gameFps)).toHaveLength(24);
+      const crashed = gpu.slug.startsWith('rx-9060-xt');
+      expect(Object.keys(gpu.gameFps), gpu.slug).toHaveLength(crashed ? 23 : 24);
+      if (crashed) expect(gpu.gameFps).not.toHaveProperty('the-last-of-us-pt-1');
     }
     expect(catalog.gpus.find((g) => g.slug === 'rtx-5070')!.gameFps['counter-strike-2']).toEqual({
       '1080p': 428.0,
@@ -50,7 +52,21 @@ describe('buildCatalog', () => {
   });
 
   it('is small enough to embed in the page as JSON', () => {
+    // 31 placas × 24 jogos × 3 resoluções; comprimido pelo servidor fica bem menor.
     const size = JSON.stringify(catalog).length;
-    expect(size).toBeLessThan(40_000);
+    expect(size).toBeLessThan(80_000);
+  });
+
+  it('has the three brands and both generations', () => {
+    expect(new Set(catalog.gpus.map((g) => g.brand))).toEqual(new Set(['NVIDIA', 'AMD', 'Intel']));
+    expect(catalog.gpus.filter((g) => g.generation === 'current')).toHaveLength(13);
+    expect(catalog.gpus.filter((g) => g.generation === 'previous')).toHaveLength(18);
+  });
+
+  it('a GPU that crashed in a game averages only the games it ran', () => {
+    const rx = catalog.gpus.find((g) => g.slug === 'rx-9060-xt-8gb')!;
+    const values = Object.values(rx.gameFps).map((f) => f['1080p']);
+    expect(rx.fps['1080p']).toBe(Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10);
+    expect(rx.fps['1080p']).toBe(95.2);
   });
 });

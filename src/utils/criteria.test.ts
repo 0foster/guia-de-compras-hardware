@@ -13,7 +13,10 @@ import {
   type Criteria,
 } from './criteria';
 
-const catalog = buildCatalog();
+// As regras são testadas sobre um conjunto fixo (as 8 RTX 50), para que incluir
+// placas no catálogo não mude os cenários. O catálogo completo é testado em catalog.test.ts.
+const full = buildCatalog();
+const catalog = { ...full, gpus: full.gpus.filter((g) => g.series === 'RTX 50') };
 const gpu = (slug: string) => catalog.gpus.find((g) => g.slug === slug)!;
 const slugs = (list: { gpu: { slug: string } }[]) => list.map((e) => e.gpu.slug);
 const fits = (c: Criteria) => Object.fromEntries(evaluateAll(catalog, c).map((e) => [e.gpu.slug, e.fit]));

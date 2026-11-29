@@ -6,7 +6,7 @@
  * placas). As ações usam atributos `data-action`, tratados por compare-page.ts.
  */
 import type { Catalog, CatalogGpu } from './catalog';
-import { RESOLUTIONS, type Resolution } from './games';
+import { RESOLUTIONS, reviewsFor, type Resolution } from './games';
 import {
   compareAverageFps,
   compareGames,
@@ -26,10 +26,6 @@ export interface CompareState {
   onlyDiff: boolean;
 }
 
-const FPS_SOURCE_URLS = [
-  'https://www.techpowerup.com/review/gigabyte-geforce-rtx-5050-gaming-oc/',
-  'https://www.techpowerup.com/review/pny-geforce-rtx-5070-ti-epic-x-rgb-plus-oc/',
-];
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -200,9 +196,11 @@ export function renderCompare(state: CompareState, catalog: Catalog): string {
   const specs = renderGroups(compareSpecs(gpus), columns, extraCol, state.onlyDiff);
   const games = renderGroups(compareGames(gpus, catalog, state.res), columns, extraCol, state.onlyDiff);
 
-  const fpsNote = `<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Qualidade máxima, resolução nativa, sem ray tracing e sem DLSS/FSR. Fonte: TechPowerUp (${FPS_SOURCE_URLS.map(
-    (u, i) => `<a class="underline" href="${u}" target="_blank" rel="noopener">review ${i + 1}</a>`,
-  ).join(', ')}), mesma máquina de teste.</p>`;
+  // Só os reviews de onde saíram os números das placas escolhidas.
+  const fpsUrls = [...new Set(gpus.flatMap((g) => reviewsFor(g.slug).map((r) => r.url)))];
+  const fpsNote = `<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Qualidade máxima, resolução nativa, sem ray tracing e sem DLSS/FSR. Fonte: TechPowerUp (${fpsUrls
+    .map((u, i) => link(u, `review ${i + 1}`))
+    .join(', ')}), mesma máquina de teste.</p>`;
   const psuFromReview = gpus.filter((g) => g.psuSource);
   const psuNote = psuFromReview.length
     ? ` Fonte recomendada marcada com "(review)": o fabricante não informa; valor de ${psuFromReview

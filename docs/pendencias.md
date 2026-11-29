@@ -13,7 +13,7 @@ Lista do que ficou para depois. Atualizado em 29/11/2026.
 |---|---|---|
 | 1 | **Domínio próprio** | Hoje o site usa `guia-de-compras-hardware.vercel.app`. Ao registrar um domínio, trocar `site` em `astro.config.mjs` e o sitemap em `public/robots.txt`, e conectar na Vercel |
 | 2 | **Google Search Console** | Cadastrar o site e enviar o sitemap (pode ser feito já com o endereço da Vercel, ou junto com o domínio) |
-| 3 | **Links da RTX 5060 Ti 16 GB e da RTX 5090** | Gerar na Amazon (SiteStripe) e colocar em `src/data/affiliate-links.json` |
+| 3 | **Links de compra que faltam** | RTX 5060 Ti 16 GB, RTX 5090 e as 23 placas incluídas no catálogo multimarcas (RTX 40, RX 7000/9000, Arc). Gerar na Amazon (SiteStripe) e colocar em `src/data/affiliate-links.json` |
 | 4 | **Medição de visitas e de cliques em "Ver preço"** | Ex.: Vercel Web Analytics. Exige política de privacidade (LGPD) junto |
 | 5 | **Política de privacidade e contato** | Necessários quando entrar a medição |
 | 6 | **Fotos reais das placas** | Também como imagem de compartilhamento de cada página (hoje todas usam `public/og-default.png`). Depende da PA-API ou de autorização dos fabricantes |

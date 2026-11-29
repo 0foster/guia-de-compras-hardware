@@ -10,18 +10,28 @@ describe('getAllGpus', () => {
     expect(gpus.length).toBeGreaterThan(0);
   });
 
-  it('returns the 8 RTX 50-series desktop GPUs (5060 Ti in 8 GB and 16 GB)', () => {
+  it('returns the 31 desktop GPUs of the last two generations, weakest first', () => {
     const slugs = getAllGpus().map((g) => g.slug);
-    expect(slugs).toEqual([
-      'rtx-5050',
-      'rtx-5060',
-      'rtx-5060-ti-8gb',
-      'rtx-5060-ti',
-      'rtx-5070',
-      'rtx-5070-ti',
-      'rtx-5080',
-      'rtx-5090',
-    ]);
+    expect(slugs).toHaveLength(31);
+    expect(new Set(slugs).size).toBe(31);
+    expect(slugs[0]).toBe('rx-7600');
+    expect(slugs[slugs.length - 1]).toBe('rtx-5090');
+  });
+
+  it('has every model of each series in the catalog', () => {
+    const bySeries = (s: string) => getAllGpus().filter((g) => g.series === s).map((g) => g.slug).sort();
+    expect(bySeries('RTX 50')).toEqual(['rtx-5050', 'rtx-5060', 'rtx-5060-ti', 'rtx-5060-ti-8gb', 'rtx-5070', 'rtx-5070-ti', 'rtx-5080', 'rtx-5090']);
+    expect(bySeries('RTX 40')).toHaveLength(10);
+    expect(bySeries('RX 9000')).toEqual(['rx-9060-xt', 'rx-9060-xt-8gb', 'rx-9070', 'rx-9070-xt']);
+    expect(bySeries('RX 7000')).toHaveLength(7);
+    expect(bySeries('Arc B')).toEqual(['arc-b580']);
+    expect(bySeries('Arc A')).toEqual(['arc-a770']);
+  });
+
+  it('current generation = RTX 50, RX 9000 and Arc B', () => {
+    for (const gpu of getAllGpus()) {
+      expect(gpu.generation, gpu.slug).toBe(['RTX 50', 'RX 9000', 'Arc B'].includes(gpu.series) ? 'current' : 'previous');
+    }
   });
 
   it('every GPU has required fields', () => {

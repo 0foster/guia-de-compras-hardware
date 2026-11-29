@@ -2,10 +2,22 @@
   "sources": {
     "specs": {
       "NVIDIA": {
-        "name": "NVIDIA — Compare 50 Series Specs",
+        "name": "NVIDIA — Compare GeForce Specs (séries 50 e 40)",
         "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
-        "retrieved": "2026-11-23",
-        "notes": "Clocks em GHz convertidos para MHz. 'tdp' guarda o Total Graphics Power (TGP). 'recommendedPsu' é o Required System Power. A NVIDIA não informa a largura de lanes PCIe, só a geração."
+        "retrieved": "2026-11-29",
+        "notes": "Clocks em GHz convertidos para MHz. 'tdp' guarda o Total Graphics Power (TGP). 'recommendedPsu' é o Required System Power. A NVIDIA não informa a largura de lanes PCIe, só a geração. Na série 40 a NVIDIA não informa a largura de banda: ela é a velocidade da memória citada no review de cada placa no TechPowerUp × barramento ÷ 8."
+      },
+      "AMD": {
+        "name": "AMD — páginas de especificações de cada Radeon RX",
+        "url": "https://www.amd.com/en/products/graphics/desktops/radeon/",
+        "retrieved": "2026-11-29",
+        "notes": "'tdp' guarda o Typical Board Power (TBP). 'gameClock' é a Game Frequency e 'boostClock' a Boost Frequency (a AMD não informa clock base). 'recommendedPsu' é a Minimum PSU Recommendation. A AMD não informa o número de saídas de vídeo (varia por fabricante da placa). Barramento das RX 7900 XT/XTX = banda × 8 ÷ velocidade da memória."
+      },
+      "Intel": {
+        "name": "Intel ARK — especificações das Intel Arc",
+        "url": "https://www.intel.com/content/www/us/en/products/details/discrete-gpus/arc.html",
+        "retrieved": "2026-11-29",
+        "notes": "'tdp' guarda o TBP. 'boostClock' é o Graphics Clock (a Intel informa um clock só). 'shaderUnits' são Xe-cores."
       }
     },
     "benchmarks": {
@@ -18,6 +30,48 @@
     }
   },
   "gpus": [
+    {
+      "slug": "rx-7600",
+      "name": "AMD Radeon RX 7600",
+      "shortName": "RX 7600",
+      "brand": "AMD",
+      "series": "RX 7000",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 1,
+      "targetResolution": [
+        "1080p"
+      ],
+      "vram": 8,
+      "vramType": "GDDR6",
+      "tdp": 165,
+      "shaderUnits": 2048,
+      "gameClock": 2250,
+      "boostClock": 2655,
+      "memoryBus": 128,
+      "memoryBandwidth": 288,
+      "pciExpress": "4.0",
+      "recommendedPsu": 550,
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.1"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 69.0
+        },
+        "1440p": {
+          "avg": 48.1
+        },
+        "4K": {
+          "avg": 23.8
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 7600: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html"
+    },
     {
       "slug": "rtx-5050",
       "name": "NVIDIA GeForce RTX 5050",
@@ -61,6 +115,179 @@
       "inStock": true,
       "metaDescription": "RTX 5050: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
       "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "arc-a770",
+      "name": "Intel Arc A770",
+      "shortName": "Arc A770",
+      "brand": "Intel",
+      "series": "Arc A",
+      "generation": "previous",
+      "releaseYear": 2022,
+      "performanceTier": 1,
+      "targetResolution": [
+        "1080p"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6",
+      "tdp": 225,
+      "shaderUnits": 32,
+      "boostClock": 2100,
+      "memoryBus": 256,
+      "memoryBandwidth": 560,
+      "pciExpress": "4.0",
+      "recommendedPsu": 550,
+      "psuSource": {
+        "name": "TechPowerUp, review da Intel Arc A770",
+        "url": "https://www.techpowerup.com/review/intel-arc-a770/38.html"
+      },
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.0",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 67.8
+        },
+        "1440p": {
+          "avg": 51.6
+        },
+        "4K": {
+          "avg": 30.4
+        }
+      },
+      "inStock": true,
+      "metaDescription": "Arc A770: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html"
+    },
+    {
+      "slug": "rtx-4060",
+      "name": "NVIDIA GeForce RTX 4060",
+      "shortName": "RTX 4060",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 1,
+      "targetResolution": [
+        "1080p"
+      ],
+      "vram": 8,
+      "vramType": "GDDR6",
+      "tdp": 115,
+      "shaderUnits": 3072,
+      "baseClock": 1830,
+      "boostClock": 2460,
+      "memoryBus": 128,
+      "memoryBandwidth": 272,
+      "pciExpress": "4.0",
+      "recommendedPsu": 550,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 74.4
+        },
+        "1440p": {
+          "avg": 52.5
+        },
+        "4K": {
+          "avg": 27.6
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4060: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rx-7600-xt",
+      "name": "AMD Radeon RX 7600 XT",
+      "shortName": "RX 7600 XT",
+      "brand": "AMD",
+      "series": "RX 7000",
+      "generation": "previous",
+      "releaseYear": 2024,
+      "performanceTier": 1,
+      "targetResolution": [
+        "1080p"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6",
+      "tdp": 190,
+      "shaderUnits": 2048,
+      "gameClock": 2470,
+      "boostClock": 2755,
+      "memoryBus": 128,
+      "memoryBandwidth": 288,
+      "pciExpress": "4.0",
+      "recommendedPsu": 600,
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.1"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 74.2
+        },
+        "1440p": {
+          "avg": 52.7
+        },
+        "4K": {
+          "avg": 29.0
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 7600 XT: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html"
+    },
+    {
+      "slug": "arc-b580",
+      "name": "Intel Arc B580",
+      "shortName": "Arc B580",
+      "brand": "Intel",
+      "series": "Arc B",
+      "generation": "current",
+      "releaseYear": 2024,
+      "performanceTier": 1,
+      "targetResolution": [
+        "1080p"
+      ],
+      "vram": 12,
+      "vramType": "GDDR6",
+      "tdp": 190,
+      "shaderUnits": 20,
+      "boostClock": 2670,
+      "memoryBus": 192,
+      "memoryBandwidth": 456,
+      "pciExpress": "4.0",
+      "recommendedPsu": 600,
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.1",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 76.4
+        },
+        "1440p": {
+          "avg": 57.4
+        },
+        "4K": {
+          "avg": 34.6
+        }
+      },
+      "inStock": true,
+      "metaDescription": "Arc B580: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
     },
     {
       "slug": "rtx-5060",
@@ -108,6 +335,182 @@
       "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
+      "slug": "rtx-4060-ti-8gb",
+      "name": "NVIDIA GeForce RTX 4060 Ti 8 GB",
+      "shortName": "RTX 4060 Ti 8GB",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 2,
+      "targetResolution": [
+        "1080p",
+        "1440p"
+      ],
+      "vram": 8,
+      "vramType": "GDDR6",
+      "tdp": 160,
+      "shaderUnits": 4352,
+      "baseClock": 2310,
+      "boostClock": 2540,
+      "memoryBus": 128,
+      "memoryBandwidth": 288,
+      "pciExpress": "4.0",
+      "recommendedPsu": 550,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 93.8
+        },
+        "1440p": {
+          "avg": 67.4
+        },
+        "4K": {
+          "avg": 34.5
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4060 Ti 8GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rtx-4060-ti",
+      "name": "NVIDIA GeForce RTX 4060 Ti 16 GB",
+      "shortName": "RTX 4060 Ti 16GB",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 2,
+      "targetResolution": [
+        "1080p",
+        "1440p"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6",
+      "tdp": 165,
+      "shaderUnits": 4352,
+      "baseClock": 2310,
+      "boostClock": 2540,
+      "memoryBus": 128,
+      "memoryBandwidth": 288,
+      "pciExpress": "4.0",
+      "recommendedPsu": 550,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 94.9
+        },
+        "1440p": {
+          "avg": 67.9
+        },
+        "4K": {
+          "avg": 37.0
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4060 Ti 16GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rx-9060-xt-8gb",
+      "name": "AMD Radeon RX 9060 XT 8 GB",
+      "shortName": "RX 9060 XT 8GB",
+      "brand": "AMD",
+      "series": "RX 9000",
+      "generation": "current",
+      "releaseYear": 2025,
+      "performanceTier": 2,
+      "targetResolution": [
+        "1080p",
+        "1440p"
+      ],
+      "vram": 8,
+      "vramType": "GDDR6",
+      "tdp": 150,
+      "shaderUnits": 2048,
+      "gameClock": 2530,
+      "boostClock": 3130,
+      "memoryBus": 128,
+      "memoryBandwidth": 320,
+      "pciExpress": "5.0",
+      "recommendedPsu": 450,
+      "displayOutputs": {
+        "hdmi": "2.1b",
+        "displayPort": "2.1a"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 95.2
+        },
+        "1440p": {
+          "avg": 68.7
+        },
+        "4K": {
+          "avg": 37.5
+        }
+      },
+      "benchmarkNote": "Travou em The Last of Us Pt. 1 no teste do TechPowerUp: a média é dos outros 23 jogos (o TechPowerUp publica 91,2 FPS em 1080p porque conta o travamento como 0 FPS).",
+      "inStock": true,
+      "metaDescription": "RX 9060 XT 8GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html"
+    },
+    {
+      "slug": "rx-9060-xt",
+      "name": "AMD Radeon RX 9060 XT 16 GB",
+      "shortName": "RX 9060 XT 16GB",
+      "brand": "AMD",
+      "series": "RX 9000",
+      "generation": "current",
+      "releaseYear": 2025,
+      "performanceTier": 2,
+      "targetResolution": [
+        "1080p",
+        "1440p"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6",
+      "tdp": 160,
+      "shaderUnits": 2048,
+      "gameClock": 2530,
+      "boostClock": 3130,
+      "memoryBus": 128,
+      "memoryBandwidth": 320,
+      "pciExpress": "5.0",
+      "recommendedPsu": 450,
+      "displayOutputs": {
+        "hdmi": "2.1b",
+        "displayPort": "2.1a"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 100.0
+        },
+        "1440p": {
+          "avg": 72.1
+        },
+        "4K": {
+          "avg": 40.5
+        }
+      },
+      "benchmarkNote": "Travou em The Last of Us Pt. 1 no teste do TechPowerUp: a média é dos outros 23 jogos (o TechPowerUp publica 95,8 FPS em 1080p porque conta o travamento como 0 FPS).",
+      "inStock": true,
+      "metaDescription": "RX 9060 XT 16GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
+    },
+    {
       "slug": "rtx-5060-ti-8gb",
       "name": "NVIDIA GeForce RTX 5060 Ti 8 GB",
       "shortName": "RTX 5060 Ti 8GB",
@@ -151,6 +554,49 @@
       "inStock": true,
       "metaDescription": "RTX 5060 Ti 8GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
       "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rx-7700-xt",
+      "name": "AMD Radeon RX 7700 XT",
+      "shortName": "RX 7700 XT",
+      "brand": "AMD",
+      "series": "RX 7000",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 2,
+      "targetResolution": [
+        "1080p",
+        "1440p"
+      ],
+      "vram": 12,
+      "vramType": "GDDR6",
+      "tdp": 245,
+      "shaderUnits": 3456,
+      "gameClock": 2171,
+      "boostClock": 2544,
+      "memoryBus": 192,
+      "memoryBandwidth": 432,
+      "pciExpress": "4.0",
+      "recommendedPsu": 700,
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.1"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 104.4
+        },
+        "1440p": {
+          "avg": 76.9
+        },
+        "4K": {
+          "avg": 42.9
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 7700 XT: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html"
     },
     {
       "slug": "rtx-5060-ti",
@@ -198,6 +644,183 @@
       "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
+      "slug": "rtx-4070",
+      "name": "NVIDIA GeForce RTX 4070",
+      "shortName": "RTX 4070",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 2,
+      "targetResolution": [
+        "1080p",
+        "1440p"
+      ],
+      "vram": 12,
+      "vramType": "GDDR6X",
+      "tdp": 200,
+      "shaderUnits": 5888,
+      "baseClock": 1920,
+      "boostClock": 2480,
+      "memoryBus": 192,
+      "memoryBandwidth": 504,
+      "pciExpress": "4.0",
+      "recommendedPsu": 650,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 122.6
+        },
+        "1440p": {
+          "avg": 89.7
+        },
+        "4K": {
+          "avg": 50.7
+        }
+      },
+      "benchmarkNote": "Versão testada: a original, com memória GDDR6X. A NVIDIA também vende uma RTX 4070 com GDDR6.",
+      "inStock": true,
+      "metaDescription": "RTX 4070: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rx-7800-xt",
+      "name": "AMD Radeon RX 7800 XT",
+      "shortName": "RX 7800 XT",
+      "brand": "AMD",
+      "series": "RX 7000",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 2,
+      "targetResolution": [
+        "1080p",
+        "1440p"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6",
+      "tdp": 263,
+      "shaderUnits": 3840,
+      "gameClock": 2124,
+      "boostClock": 2430,
+      "memoryBus": 256,
+      "memoryBandwidth": 624,
+      "pciExpress": "4.0",
+      "recommendedPsu": 700,
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.1"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 120.6
+        },
+        "1440p": {
+          "avg": 89.9
+        },
+        "4K": {
+          "avg": 51.9
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 7800 XT: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html"
+    },
+    {
+      "slug": "rx-7900-gre",
+      "name": "AMD Radeon RX 7900 GRE",
+      "shortName": "RX 7900 GRE",
+      "brand": "AMD",
+      "series": "RX 7000",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6",
+      "tdp": 260,
+      "shaderUnits": 5120,
+      "gameClock": 1880,
+      "boostClock": 2245,
+      "memoryBus": 256,
+      "memoryBandwidth": 576,
+      "pciExpress": "4.0",
+      "recommendedPsu": 650,
+      "psuSource": {
+        "name": "TechPowerUp, review da Sapphire RX 7900 GRE Pulse",
+        "url": "https://www.techpowerup.com/review/sapphire-radeon-rx-7900-gre-pulse/41.html"
+      },
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.1"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 132.9
+        },
+        "1440p": {
+          "avg": 99.0
+        },
+        "4K": {
+          "avg": 56.8
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 7900 GRE: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900-gre.html"
+    },
+    {
+      "slug": "rtx-4070-super",
+      "name": "NVIDIA GeForce RTX 4070 SUPER",
+      "shortName": "RTX 4070 Super",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2024,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p"
+      ],
+      "vram": 12,
+      "vramType": "GDDR6X",
+      "tdp": 220,
+      "shaderUnits": 7168,
+      "baseClock": 1980,
+      "boostClock": 2480,
+      "memoryBus": 192,
+      "memoryBandwidth": 504,
+      "pciExpress": "4.0",
+      "recommendedPsu": 650,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 138.9
+        },
+        "1440p": {
+          "avg": 102.6
+        },
+        "4K": {
+          "avg": 58.4
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4070 Super: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
       "slug": "rtx-5070",
       "name": "NVIDIA GeForce RTX 5070",
       "shortName": "RTX 5070",
@@ -240,6 +863,219 @@
       "inStock": true,
       "metaDescription": "RTX 5070: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
       "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rtx-4070-ti",
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "shortName": "RTX 4070 Ti",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2023,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p"
+      ],
+      "vram": 12,
+      "vramType": "GDDR6X",
+      "tdp": 285,
+      "shaderUnits": 7680,
+      "baseClock": 2310,
+      "boostClock": 2610,
+      "memoryBus": 192,
+      "memoryBandwidth": 504,
+      "pciExpress": "4.0",
+      "recommendedPsu": 700,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 148.4
+        },
+        "1440p": {
+          "avg": 110.3
+        },
+        "4K": {
+          "avg": 63.1
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4070 Ti: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rx-9070",
+      "name": "AMD Radeon RX 9070",
+      "shortName": "RX 9070",
+      "brand": "AMD",
+      "series": "RX 9000",
+      "generation": "current",
+      "releaseYear": 2025,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6",
+      "tdp": 220,
+      "shaderUnits": 3584,
+      "gameClock": 2070,
+      "boostClock": 2520,
+      "memoryBus": 256,
+      "memoryBandwidth": 640,
+      "pciExpress": "5.0",
+      "recommendedPsu": 650,
+      "displayOutputs": {
+        "hdmi": "2.1b",
+        "displayPort": "2.1a"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 151.6
+        },
+        "1440p": {
+          "avg": 114.3
+        },
+        "4K": {
+          "avg": 67.1
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 9070: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html"
+    },
+    {
+      "slug": "rx-7900-xt",
+      "name": "AMD Radeon RX 7900 XT",
+      "shortName": "RX 7900 XT",
+      "brand": "AMD",
+      "series": "RX 7000",
+      "generation": "previous",
+      "releaseYear": 2022,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p"
+      ],
+      "vram": 20,
+      "vramType": "GDDR6",
+      "tdp": 315,
+      "shaderUnits": 5376,
+      "gameClock": 2000,
+      "boostClock": 2400,
+      "memoryBus": 320,
+      "memoryBandwidth": 800,
+      "pciExpress": "4.0",
+      "recommendedPsu": 750,
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.1"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 155.2
+        },
+        "1440p": {
+          "avg": 117.3
+        },
+        "4K": {
+          "avg": 68.6
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 7900 XT: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html"
+    },
+    {
+      "slug": "rtx-4070-ti-super",
+      "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "shortName": "RTX 4070 Ti Super",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2024,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6X",
+      "tdp": 285,
+      "shaderUnits": 8448,
+      "baseClock": 2340,
+      "boostClock": 2610,
+      "memoryBus": 256,
+      "memoryBandwidth": 672,
+      "pciExpress": "4.0",
+      "recommendedPsu": 700,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 158.3
+        },
+        "1440p": {
+          "avg": 119.4
+        },
+        "4K": {
+          "avg": 69.1
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4070 Ti Super: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rx-9070-xt",
+      "name": "AMD Radeon RX 9070 XT",
+      "shortName": "RX 9070 XT",
+      "brand": "AMD",
+      "series": "RX 9000",
+      "generation": "current",
+      "releaseYear": 2025,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p",
+        "4K"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6",
+      "tdp": 304,
+      "shaderUnits": 4096,
+      "gameClock": 2400,
+      "boostClock": 2970,
+      "memoryBus": 256,
+      "memoryBandwidth": 640,
+      "pciExpress": "5.0",
+      "recommendedPsu": 750,
+      "displayOutputs": {
+        "hdmi": "2.1b",
+        "displayPort": "2.1a"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 163.8
+        },
+        "1440p": {
+          "avg": 125.5
+        },
+        "4K": {
+          "avg": 74.5
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 9070 XT: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
     },
     {
       "slug": "rtx-5070-ti",
@@ -287,6 +1123,137 @@
       "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
+      "slug": "rx-7900-xtx",
+      "name": "AMD Radeon RX 7900 XTX",
+      "shortName": "RX 7900 XTX",
+      "brand": "AMD",
+      "series": "RX 7000",
+      "generation": "previous",
+      "releaseYear": 2022,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p",
+        "4K"
+      ],
+      "vram": 24,
+      "vramType": "GDDR6",
+      "tdp": 355,
+      "shaderUnits": 6144,
+      "gameClock": 2300,
+      "boostClock": 2500,
+      "memoryBus": 384,
+      "memoryBandwidth": 960,
+      "pciExpress": "4.0",
+      "recommendedPsu": 800,
+      "displayOutputs": {
+        "hdmi": "2.1",
+        "displayPort": "2.1"
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 173.4
+        },
+        "1440p": {
+          "avg": 134.7
+        },
+        "4K": {
+          "avg": 80.8
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RX 7900 XTX: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html"
+    },
+    {
+      "slug": "rtx-4080",
+      "name": "NVIDIA GeForce RTX 4080",
+      "shortName": "RTX 4080",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2022,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p",
+        "4K"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6X",
+      "tdp": 320,
+      "shaderUnits": 9728,
+      "baseClock": 2210,
+      "boostClock": 2510,
+      "memoryBus": 256,
+      "memoryBandwidth": 717,
+      "pciExpress": "4.0",
+      "recommendedPsu": 750,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 178.6
+        },
+        "1440p": {
+          "avg": 138.0
+        },
+        "4K": {
+          "avg": 80.8
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4080: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rtx-4080-super",
+      "name": "NVIDIA GeForce RTX 4080 SUPER",
+      "shortName": "RTX 4080 Super",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2024,
+      "performanceTier": 3,
+      "targetResolution": [
+        "1440p",
+        "4K"
+      ],
+      "vram": 16,
+      "vramType": "GDDR6X",
+      "tdp": 320,
+      "shaderUnits": 10240,
+      "baseClock": 2290,
+      "boostClock": 2550,
+      "memoryBus": 256,
+      "memoryBandwidth": 736,
+      "pciExpress": "4.0",
+      "recommendedPsu": 750,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 180.8
+        },
+        "1440p": {
+          "avg": 139.6
+        },
+        "4K": {
+          "avg": 82.1
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4080 Super: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
       "slug": "rtx-5080",
       "name": "NVIDIA GeForce RTX 5080",
       "shortName": "RTX 5080",
@@ -329,6 +1296,50 @@
       "benchmarkNote": null,
       "inStock": true,
       "metaDescription": "RTX 5080: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    {
+      "slug": "rtx-4090",
+      "name": "NVIDIA GeForce RTX 4090",
+      "shortName": "RTX 4090",
+      "brand": "NVIDIA",
+      "series": "RTX 40",
+      "generation": "previous",
+      "releaseYear": 2022,
+      "performanceTier": 4,
+      "targetResolution": [
+        "1440p",
+        "4K"
+      ],
+      "vram": 24,
+      "vramType": "GDDR6X",
+      "tdp": 450,
+      "shaderUnits": 16384,
+      "baseClock": 2230,
+      "boostClock": 2520,
+      "memoryBus": 384,
+      "memoryBandwidth": 1008,
+      "pciExpress": "4.0",
+      "recommendedPsu": 850,
+      "displayOutputs": {
+        "hdmi": "2.1a",
+        "displayPort": "1.4a",
+        "totalOutputs": 4
+      },
+      "aiSummary": "",
+      "fps": {
+        "1080p": {
+          "avg": 215.4
+        },
+        "1440p": {
+          "avg": 172.4
+        },
+        "4K": {
+          "avg": 105.7
+        }
+      },
+      "inStock": true,
+      "metaDescription": "RTX 4090: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
       "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {

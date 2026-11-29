@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { getAllGpus } from './gpu';
-import { getCategories, getGames, getGameFpsByCategory, gameSource, RESOLUTIONS } from './games';
+import { getCategories, getGames, getGameFpsByCategory, gameSource, reviewsFor, RESOLUTIONS } from './games';
 
 describe('games data', () => {
   it('has the 24 games of the TechPowerUp suite', () => {
@@ -16,11 +16,20 @@ describe('games data', () => {
     }
   });
 
-  it('every game has FPS for every GPU at every resolution', () => {
+  // Únicos travamentos no teste do TechPowerUp: RX 9060 XT (8 e 16 GB) em The Last of Us Pt. 1.
+  const CRASHES = new Set(['the-last-of-us-pt-1/rx-9060-xt-8gb', 'the-last-of-us-pt-1/rx-9060-xt']);
+
+  it('every game has FPS for every GPU at every resolution (null only for known crashes)', () => {
     for (const game of getGames()) {
       for (const gpu of getAllGpus()) {
+        const key = `${game.slug}/${gpu.slug}`;
+        expect(gpu.slug in game.fps, key).toBe(true);
+        if (CRASHES.has(key)) {
+          expect(game.fps[gpu.slug], key).toBeNull();
+          continue;
+        }
         for (const res of RESOLUTIONS) {
-          expect(game.fps[gpu.slug]?.[res], `${game.slug} / ${gpu.slug} / ${res}`).toBeGreaterThan(0);
+          expect(game.fps[gpu.slug]?.[res], `${key} / ${res}`).toBeGreaterThan(0);
         }
       }
     }
@@ -36,15 +45,17 @@ describe('games data', () => {
           .filter((f) => f !== null)
           .map((f) => f[res]);
         const mean = values.reduce((a, b) => a + b, 0) / values.length;
-        expect(Math.round(mean * 10) / 10, `${gpu.slug} ${res}`).toBe(gpu.fps[res].avg);
+        // As médias publicadas têm uma casa decimal: tolerância de 0,05.
+        expect(Math.abs(mean - gpu.fps[res].avg), `${gpu.slug} ${res}: ${mean}`).toBeLessThanOrEqual(0.0501);
       }
     }
   });
 
-  it('cites both TechPowerUp reviews and which GPUs each covers', () => {
-    expect(gameSource.reviews).toHaveLength(2);
+  it('cites the TechPowerUp reviews; each GPU comes from exactly one of them', () => {
+    expect(gameSource.reviews).toHaveLength(4);
     const covered = gameSource.reviews.flatMap((r) => r.covers).sort();
     expect(covered).toEqual(getAllGpus().map((g) => g.slug).sort());
+    for (const r of gameSource.reviews) expect(r.url).toMatch(/^https:\/\/www\.techpowerup\.com\/review\//);
   });
 });
 
@@ -63,5 +74,19 @@ describe('getGameFpsByCategory', () => {
 
   it('returns nothing for an unknown GPU', () => {
     expect(getGameFpsByCategory('rtx-9999')).toEqual([]);
+  });
+});
+
+describe('crashed games and review lookup', () => {
+  it('a game the GPU crashed in comes with fps null', () => {
+    const horror = getGameFpsByCategory('rx-9060-xt').flatMap((g) => g.games);
+    expect(horror).toHaveLength(24);
+    expect(horror.find((g) => g.slug === 'the-last-of-us-pt-1')!.fps).toBeNull();
+  });
+
+  it('reviewsFor returns only the review the GPU numbers came from', () => {
+    expect(reviewsFor('rtx-4070').map((r) => r.title)).toEqual(['ASUS Radeon RX 9060 XT Prime OC 16 GB Review']);
+    expect(reviewsFor('rtx-5070')).toHaveLength(1);
+    expect(reviewsFor('rtx-9999')).toEqual([]);
   });
 });
