@@ -13,6 +13,7 @@
 import type { Catalog, CatalogGpu } from './catalog';
 import type { Resolution } from './games';
 import { formatFps } from './format';
+import { GENERATION_LABELS, type Brand, type Generation } from './brands';
 
 export const REFRESH_RATES = [60, 144, 240] as const;
 
@@ -48,6 +49,10 @@ export interface Criteria {
   minVram?: number;
   /** Potência da fonte do visitante (W). */
   psuWatts?: number;
+  /** Marcas aceitas (vazio ou ausente = todas). */
+  brands?: Brand[];
+  /** Só a geração atual ou só a anterior (ausente = as duas). */
+  generation?: Generation;
   /** Ordem. Padrão: "fit" com monitor escolhido; senão, ordem do catálogo. */
   sort?: SortKey;
 }
@@ -63,7 +68,7 @@ export interface FpsMetric {
 }
 
 export interface Reason {
-  key: 'monitor' | 'vram' | 'psu';
+  key: 'monitor' | 'vram' | 'psu' | 'brand' | 'generation';
   ok: boolean;
   text: string;
 }
@@ -140,7 +145,9 @@ export function fpsMetric(gpu: CatalogGpu, c: Criteria, catalog: Catalog): FpsMe
     }
   }
 
-  return { value: gpu.fps[resolution], resolution, scope: 'average', label: `média de ${catalog.games.length} jogos` };
+  // Placas que travaram em algum jogo têm média sobre menos jogos.
+  const tested = Object.keys(gpu.gameFps).length || catalog.games.length;
+  return { value: gpu.fps[resolution], resolution, scope: 'average', label: `média de ${tested} jogos` };
 }
 
 export function evaluate(gpu: CatalogGpu, c: Criteria, catalog: Catalog): Evaluation {
@@ -168,6 +175,14 @@ export function evaluate(gpu: CatalogGpu, c: Criteria, catalog: Catalog): Evalua
       ok: gpu.recommendedPsu <= c.psuWatts,
       text: `Pede fonte de ${gpu.recommendedPsu} W (a sua: ${c.psuWatts} W)`,
     });
+  }
+
+  if (c.brands?.length) {
+    reasons.push({ key: 'brand', ok: c.brands.includes(gpu.brand), text: `Marca: ${gpu.brand}` });
+  }
+
+  if (c.generation) {
+    reasons.push({ key: 'generation', ok: gpu.generation === c.generation, text: GENERATION_LABELS[gpu.generation] });
   }
 
   return { gpu, passes: reasons.every((r) => r.ok), metric, fit, reasons };

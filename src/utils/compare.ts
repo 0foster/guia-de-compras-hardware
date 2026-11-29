@@ -9,6 +9,7 @@
 import type { Catalog, CatalogGpu } from './catalog';
 import { RESOLUTIONS, type Resolution } from './games';
 import { formatFps } from './format';
+import { BRAND_INFO, sameBrand } from './brands';
 
 export const MIN_COMPARE = 2;
 export const MAX_COMPARE = 3;
@@ -49,7 +50,17 @@ interface RowDef {
   better: Better;
   value: (gpu: CatalogGpu) => number | string;
   format?: (gpu: CatalogGpu) => string;
+  /**
+   * Só tem vencedor e % quando todas as placas são da mesma marca (unidades de
+   * processamento e clocks não se comparam entre arquiteturas diferentes).
+   */
+  sameBrandOnly?: boolean;
 }
+
+/** Valor ausente numa placa (ex.: clock base em placa AMD). */
+export const MISSING = '—';
+/** Jogo em que a placa travou no teste. */
+export const NO_DATA = 'Sem dados';
 
 const nf = (n: number) => n.toLocaleString('pt-BR');
 
@@ -67,17 +78,18 @@ const SPEC_GROUPS: { key: string; label: string; rows: RowDef[] }[] = [
     key: 'desempenho',
     label: 'Desempenho',
     rows: [
-      { key: 'cudaCores', label: 'CUDA cores', better: 'higher', value: (g) => g.cudaCores, format: (g) => nf(g.cudaCores) },
-      { key: 'boostClock', label: 'Clock boost', better: 'higher', value: (g) => g.boostClock, format: (g) => `${g.boostClock} MHz` },
-      { key: 'baseClock', label: 'Clock base', better: 'higher', value: (g) => g.baseClock, format: (g) => `${g.baseClock} MHz` },
+      { key: 'shaderUnits', label: 'Unidades de processamento', better: 'higher', sameBrandOnly: true, value: (g) => g.shaderUnits, format: (g) => `${nf(g.shaderUnits)} ${BRAND_INFO[g.brand].shaderLabel}` },
+      { key: 'boostClock', label: 'Clock boost', better: 'higher', sameBrandOnly: true, value: (g) => g.boostClock, format: (g) => `${g.boostClock} MHz` },
+      { key: 'gameClock', label: 'Clock de jogo', better: 'higher', sameBrandOnly: true, value: (g) => g.gameClock ?? MISSING, format: (g) => (g.gameClock ? `${g.gameClock} MHz` : MISSING) },
+      { key: 'baseClock', label: 'Clock base', better: 'higher', sameBrandOnly: true, value: (g) => g.baseClock ?? MISSING, format: (g) => (g.baseClock ? `${g.baseClock} MHz` : MISSING) },
     ],
   },
   {
     key: 'energia',
     label: 'Energia',
     rows: [
-      { key: 'tdp', label: 'Consumo (TGP)', better: 'lower', value: (g) => g.tdp, format: (g) => `${g.tdp} W` },
-      { key: 'recommendedPsu', label: 'Fonte recomendada', better: 'lower', value: (g) => g.recommendedPsu, format: (g) => `${g.recommendedPsu} W` },
+      { key: 'tdp', label: 'Consumo da placa', better: 'lower', value: (g) => g.tdp, format: (g) => `${g.tdp} W (${BRAND_INFO[g.brand].powerLabel})` },
+      { key: 'recommendedPsu', label: 'Fonte recomendada', better: 'lower', value: (g) => g.recommendedPsu, format: (g) => `${g.recommendedPsu} W${g.psuSource ? ' (review)' : ''}` },
     ],
   },
   {
@@ -87,7 +99,7 @@ const SPEC_GROUPS: { key: string; label: string; rows: RowDef[] }[] = [
       { key: 'pciExpress', label: 'PCIe', better: 'none', value: (g) => g.pciExpress },
       { key: 'hdmi', label: 'HDMI', better: 'none', value: (g) => g.displayOutputs.hdmi },
       { key: 'displayPort', label: 'DisplayPort', better: 'none', value: (g) => g.displayOutputs.displayPort },
-      { key: 'totalOutputs', label: 'Total de saídas', better: 'higher', value: (g) => g.displayOutputs.totalOutputs },
+      { key: 'totalOutputs', label: 'Total de saídas', better: 'higher', value: (g) => g.displayOutputs.totalOutputs ?? 'Varia por modelo' },
     ],
   },
 ];
@@ -126,14 +138,23 @@ export function buildRow(key: string, label: string, better: Better, gpus: Catal
 }
 
 export function compareSpecs(gpus: CatalogGpu[]): CompareGroup[] {
+  const oneBrand = sameBrand(gpus);
   return SPEC_GROUPS.map((group) => ({
     key: group.key,
     label: group.label,
-    rows: group.rows.map((r) => buildRow(r.key, r.label, r.better, gpus, r.value, r.format)),
+    rows: group.rows
+      .map((r) => {
+        // Entre marcas diferentes, a linha vira só informativa (texto, sem vencedor nem %).
+        const informative = r.sameBrandOnly && !oneBrand;
+        const value = informative ? (g: CatalogGpu) => (r.format ? r.format(g) : String(r.value(g))) : r.value;
+        return buildRow(r.key, r.label, informative ? 'none' : r.better, gpus, value, r.format);
+      })
+      // Linha que nenhuma das placas tem (ex.: clock de jogo só entre NVIDIA) some.
+      .filter((row) => row.cells.some((c) => c.text !== MISSING)),
   }));
 }
 
-/** FPS médio dos 24 jogos, uma linha por resolução. */
+/** FPS médio dos jogos testados, uma linha por resolução. */
 export function compareAverageFps(gpus: CatalogGpu[]): CompareRow[] {
   return RESOLUTIONS.map((res) =>
     buildRow(`fps-${res}`, res, 'higher', gpus, (g) => g.fps[res], (g) => formatFps(g.fps[res])),
@@ -147,9 +168,17 @@ export function compareGames(gpus: CatalogGpu[], catalog: Catalog, res: Resoluti
       key: category.slug,
       label: category.name,
       rows: catalog.games
-        .filter((game) => game.category === category.slug && gpus.every((g) => g.gameFps[game.slug]))
+        .filter((game) => game.category === category.slug && gpus.some((g) => g.gameFps[game.slug]))
+        // Placa que travou no jogo aparece como "Sem dados" e a linha fica sem vencedor.
         .map((game) =>
-          buildRow(game.slug, game.name, 'higher', gpus, (g) => g.gameFps[game.slug][res], (g) => formatFps(g.gameFps[game.slug][res])),
+          buildRow(
+            game.slug,
+            game.name,
+            'higher',
+            gpus,
+            (g) => g.gameFps[game.slug]?.[res] ?? NO_DATA,
+            (g) => (g.gameFps[game.slug] ? formatFps(g.gameFps[game.slug][res]) : NO_DATA),
+          ),
         ),
     }))
     .filter((group) => group.rows.length > 0);

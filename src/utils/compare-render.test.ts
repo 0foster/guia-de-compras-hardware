@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as cheerio from 'cheerio';
 import { buildCatalog } from './catalog';
-import { renderCompare } from './compare-render';
+import { gpuGroups, renderCompare, specsSourcesHtml } from './compare-render';
 
 const catalog = buildCatalog();
 const render = (slugs: string[], opts: { res?: '1080p' | '1440p' | '4K'; onlyDiff?: boolean } = {}) =>
@@ -73,5 +73,42 @@ describe('renderCompare', () => {
   it('sem nenhum link da Amazon, sem aviso', () => {
     const $ = render(['rtx-5060-ti', 'rtx-5090']);
     expect($('[data-affiliate-disclosure]').length).toBe(0);
+  });
+});
+
+describe('specsSourcesHtml', () => {
+  const cat = buildCatalog();
+  const nv = cat.gpus.filter((g) => ['rtx-5070', 'rtx-5080'].includes(g.slug));
+
+  it('mesma página para todas as placas da marca: um link só, com o nome da marca', () => {
+    const html = specsSourcesHtml(nv);
+    expect(html.match(/<a /g)?.length).toBe(1);
+    expect(html).toContain('>NVIDIA</a>');
+  });
+
+  it('páginas diferentes por placa (AMD): um link por placa, agrupados pela marca', () => {
+    const amd = [
+      { ...nv[0], slug: 'a1', shortName: 'RX A', brand: 'AMD' as const, specsUrl: 'https://www.amd.com/a' },
+      { ...nv[1], slug: 'a2', shortName: 'RX B', brand: 'AMD' as const, specsUrl: 'https://www.amd.com/b' },
+    ];
+    const html = specsSourcesHtml([...nv, ...amd]);
+    expect(html).toMatch(/^<a [^>]*>NVIDIA<\/a>, AMD \(<a [^>]*amd\.com\/a[^>]*>RX A<\/a>, <a [^>]*amd\.com\/b[^>]*>RX B<\/a>\)$/);
+  });
+});
+
+describe('seletor de placas', () => {
+  it('agrupa por marca e série, geração atual primeiro', () => {
+    expect(gpuGroups(catalog).map((g) => g.label)).toEqual([
+      'NVIDIA RTX 50', 'NVIDIA RTX 40', 'AMD RX 9000', 'AMD RX 7000', 'Intel Arc B', 'Intel Arc A',
+    ]);
+    expect(gpuGroups(catalog).reduce((n, g) => n + g.gpus.length, 0)).toBe(catalog.gpus.length);
+  });
+
+  it('o seletor usa optgroup com todas as placas', () => {
+    const $ = render(['rtx-5070', 'rx-9070']);
+    const select = $('#compare-swap-0');
+    expect(select.find('optgroup').length).toBe(6);
+    expect(select.find('option').length).toBe(catalog.gpus.length);
+    expect(select.find('optgroup[label="AMD RX 9000"] option[value="rx-9070"]').length).toBe(1);
   });
 });

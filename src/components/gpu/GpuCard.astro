@@ -1,9 +1,14 @@
 ---
 import { formatFps } from '../../utils/format';
+import { GENERATION_LABELS, type Brand, type Generation } from '../../utils/brands';
 
 interface Props {
   slug: string;
   shortName: string;
+  brand?: Brand;
+  generation?: Generation;
+  /** Há link de compra: só então o card convida a consultar o preço. */
+  hasBuyLink?: boolean;
   vram: number;
   targetResolution: string[];
   aiSummary: string;
@@ -14,6 +19,9 @@ interface Props {
 const {
   slug,
   shortName,
+  brand,
+  generation = 'current',
+  hasBuyLink = false,
   vram,
   targetResolution,
   aiSummary,
@@ -25,6 +33,8 @@ const {
 <article
   class="gpu-card group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900"
   data-slug={slug}
+  data-brand={brand}
+  data-generation={generation}
   data-vram={vram}
   data-resolution={targetResolution.join(',')}
 >
@@ -50,8 +60,14 @@ const {
 
   <div class="flex flex-1 flex-col p-4">
     <!-- Nome + Tags -->
+    {brand && <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400" data-card-brand>{brand}</p>}
     <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">{shortName}</h3>
     <div class="mt-1.5 flex flex-wrap gap-1.5">
+      {generation === 'previous' && (
+        <span data-card-generation class="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-600 dark:border-gray-700 dark:text-gray-400">
+          {GENERATION_LABELS.previous}
+        </span>
+      )}
       <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">
         {vram} GB
       </span>
@@ -73,11 +89,11 @@ const {
 
     <!-- Preço + CTA -->
     <div class="mt-auto pt-4">
-      {inStock ? (
-        <p class="text-sm font-medium text-[var(--color-brand-red)]">Consultar preço →</p>
-      ) : (
+      {!inStock ? (
         <p class="text-sm text-gray-500 dark:text-gray-400">Indisponível</p>
-      )}
+      ) : hasBuyLink ? (
+        <p class="text-sm font-medium text-[var(--color-brand-red)]">Consultar preço →</p>
+      ) : null}
       <a
         href={`/gpus/${slug}`}
         class="mt-2 flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-colors"

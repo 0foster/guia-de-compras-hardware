@@ -9,6 +9,7 @@
 import type { Catalog } from './catalog';
 import { RESOLUTIONS, type Resolution } from './games';
 import { REFRESH_RATES, SORT_KEYS, type Criteria, type SortKey } from './criteria';
+import { BRANDS, GENERATION_LABELS, type Brand, type Generation } from './brands';
 
 /** Nomes curtos dos parâmetros, em português, para links legíveis. */
 export const PARAMS = {
@@ -18,8 +19,13 @@ export const PARAMS = {
   category: 'tipo',
   minVram: 'vram',
   psuWatts: 'fonte',
+  brands: 'marca',
+  generation: 'geracao',
   sort: 'ordem',
 } as const;
+
+/** Valores da geração na URL. */
+const GENERATION_PARAM: Record<Generation, string> = { current: 'atual', previous: 'anterior' };
 
 /** Parâmetros de versões anteriores do site, aceitos para não quebrar links antigos. */
 const LEGACY = { game: 'jogo', minFps: 'fps' } as const;
@@ -39,6 +45,8 @@ export function criteriaToQuery(c: Criteria): string {
   if (c.category) p.set(PARAMS.category, c.category);
   if (c.minVram) p.set(PARAMS.minVram, String(c.minVram));
   if (c.psuWatts) p.set(PARAMS.psuWatts, String(c.psuWatts));
+  if (c.brands?.length) p.set(PARAMS.brands, c.brands.map((b) => b.toLowerCase()).join(','));
+  if (c.generation) p.set(PARAMS.generation, GENERATION_PARAM[c.generation]);
   if (c.sort) p.set(PARAMS.sort, c.sort);
   return p.toString().replace(/%2C/g, ',');
 }
@@ -73,6 +81,17 @@ export function queryToCriteria(search: string | URLSearchParams, catalog: Catal
   const psu = positiveInt(p.get(PARAMS.psuWatts));
   if (psu) c.psuWatts = psu;
 
+  const brands = (p.get(PARAMS.brands) ?? '')
+    .split(',')
+    .map((s) => BRANDS.find((b) => b.toLowerCase() === s.trim().toLowerCase()))
+    .filter((b, i, arr): b is Brand => Boolean(b) && arr.indexOf(b) === i);
+  // Todas as marcas marcadas equivale a nenhum filtro.
+  if (brands.length && brands.length < BRANDS.length) c.brands = brands;
+
+  const gen = p.get(PARAMS.generation);
+  const generation = (Object.keys(GENERATION_PARAM) as Generation[]).find((g) => GENERATION_PARAM[g] === gen);
+  if (generation) c.generation = generation;
+
   const sort = p.get(PARAMS.sort);
   if (sort && (SORT_KEYS as readonly string[]).includes(sort)) c.sort = sort as SortKey;
 
@@ -80,7 +99,7 @@ export function queryToCriteria(search: string | URLSearchParams, catalog: Catal
 }
 
 export interface ActiveFilter {
-  /** Identifica o que remover: "res", "hz", "jogo:<slug>", "tipo", "vram", "fonte". */
+  /** Identifica o que remover: "res", "hz", "jogo:<slug>", "tipo", "vram", "fonte", "marca:<marca>", "geracao". */
   key: string;
   label: string;
 }
@@ -100,6 +119,8 @@ export function describeCriteria(c: Criteria, catalog: Catalog): ActiveFilter[] 
   }
   if (c.minVram) out.push({ key: 'vram', label: `${c.minVram} GB+ de VRAM` });
   if (c.psuWatts) out.push({ key: 'fonte', label: `Fonte de ${c.psuWatts} W` });
+  for (const brand of c.brands ?? []) out.push({ key: `marca:${brand}`, label: brand });
+  if (c.generation) out.push({ key: 'geracao', label: GENERATION_LABELS[c.generation] });
   return out;
 }
 
@@ -110,7 +131,11 @@ export function removeFilter(c: Criteria, key: string): Criteria {
     const slug = key.slice(5);
     next.games = (c.games ?? []).filter((g) => g !== slug);
     if (next.games.length === 0) delete next.games;
-  } else if (key === 'res') delete next.resolution;
+  } else if (key.startsWith('marca:')) {
+    next.brands = (c.brands ?? []).filter((b) => b !== key.slice(6));
+    if (next.brands.length === 0) delete next.brands;
+  } else if (key === 'geracao') delete next.generation;
+  else if (key === 'res') delete next.resolution;
   else if (key === 'hz') delete next.refreshRate;
   else if (key === 'tipo') delete next.category;
   else if (key === 'vram') delete next.minVram;

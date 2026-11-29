@@ -1,6 +1,9 @@
 {
   "lastGlobalUpdate": "2026-11-23",
   "links": {
+    "rx-7600": {
+      "lastUpdated": "2026-11-29"
+    },
     "rtx-5050": {
       "lastUpdated": "2026-11-23",
       "amazon": {
@@ -8,6 +11,18 @@
         "sellerNote": "MSI Shadow 2X OC 8GB",
         "inStock": true
       }
+    },
+    "arc-a770": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rtx-4060": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rx-7600-xt": {
+      "lastUpdated": "2026-11-29"
+    },
+    "arc-b580": {
+      "lastUpdated": "2026-11-29"
     },
     "rtx-5060": {
       "lastUpdated": "2026-11-23",
@@ -17,6 +32,18 @@
         "inStock": true
       }
     },
+    "rtx-4060-ti-8gb": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rtx-4060-ti": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rx-9060-xt-8gb": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rx-9060-xt": {
+      "lastUpdated": "2026-11-29"
+    },
     "rtx-5060-ti-8gb": {
       "lastUpdated": "2026-11-23",
       "amazon": {
@@ -25,8 +52,23 @@
         "inStock": true
       }
     },
+    "rx-7700-xt": {
+      "lastUpdated": "2026-11-29"
+    },
     "rtx-5060-ti": {
       "lastUpdated": "2026-11-23"
+    },
+    "rtx-4070": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rx-7800-xt": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rx-7900-gre": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rtx-4070-super": {
+      "lastUpdated": "2026-11-29"
     },
     "rtx-5070": {
       "lastUpdated": "2026-11-23",
@@ -36,6 +78,21 @@
         "inStock": true
       }
     },
+    "rtx-4070-ti": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rx-9070": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rx-7900-xt": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rtx-4070-ti-super": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rx-9070-xt": {
+      "lastUpdated": "2026-11-29"
+    },
     "rtx-5070-ti": {
       "lastUpdated": "2026-11-23",
       "amazon": {
@@ -44,6 +101,15 @@
         "inStock": true
       }
     },
+    "rx-7900-xtx": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rtx-4080": {
+      "lastUpdated": "2026-11-29"
+    },
+    "rtx-4080-super": {
+      "lastUpdated": "2026-11-29"
+    },
     "rtx-5080": {
       "lastUpdated": "2026-11-23",
       "amazon": {
@@ -51,6 +117,9 @@
         "sellerNote": "MSI Shadow 3X OC 16GB",
         "inStock": true
       }
+    },
+    "rtx-4090": {
+      "lastUpdated": "2026-11-29"
     },
     "rtx-5090": {
       "lastUpdated": "2026-11-23"
