@@ -26,7 +26,7 @@ Fora por falta de dados na fonte: Arc B570, A750, A580, A380; RX 9060 (sem XT).
 - [x] **C2. Estrutura de dados para várias marcas.** Concluído em 29/11/2026: `src/utils/brands.ts`, tipos explícitos em `gpu.ts`, degraus calculados pela ordem do catálogo (FPS médio em 1440p), comparativo sem vencedor entre marcas em unidades de processamento e clocks, fontes por marca. Campos de marca, geração e situação (atual / fora de linha); nome genérico para unidades de processamento (CUDA cores, Stream Processors, Xe cores); marca dinâmica nos dados para o Google (hoje "NVIDIA" fixo); "degrau acima/abaixo" calculado automaticamente pelo desempenho (hoje é manual).
 - [x] **C3. Inclusão das 23 placas novas** em `gpus.json` e `games.json`, com testes de consistência. Concluído em 29/11/2026: 31 placas, em ordem de FPS médio em 1440p. Fonte recomendada da RX 7900 GRE (650 W) e da Arc A770 (550 W) tirada dos reviews do TechPowerUp. Os testes do motor de critérios usam só as 8 RTX 50 (cenários fixos).
 - [x] **C4. Telas.** Concluído em 29/11/2026 (filtros `marca=` e `geracao=` na URL). Filtro por marca e por geração, etiquetas de marca e "Geração anterior" nos cards, seletor de placas do comparativo agrupado por marca, e o "Consultar preço →" do card só quando houver link de compra (hoje aparece também em placas sem link).
-- [ ] **C5. Textos.** Resumos "Vale a pena?" e descrições das 23 placas novas, escritos a partir dos números medidos.
+- [x] **C5. Textos.** Concluído em 29/11/2026. Resumos "Vale a pena?" e descrições das 23 placas novas, escritos a partir dos números medidos.
 
 ## Etapas — assistente (painel na home)
 - [ ] **A1. Regras de cada pergunta.**

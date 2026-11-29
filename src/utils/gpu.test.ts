@@ -72,6 +72,14 @@ describe('getAllGpus', () => {
     }
   });
 
+  it('every GPU has a written summary and a meta description, never with prices', () => {
+    for (const gpu of getAllGpus()) {
+      expect(gpu.aiSummary.length, gpu.slug).toBeGreaterThan(80);
+      expect(gpu.aiSummary).not.toMatch(/R\$|US\$|\$\d/);
+      expect(gpu.metaDescription.startsWith(gpu.shortName)).toBe(true);
+    }
+  });
+
   it('a non-official recommended PSU always cites where it came from', () => {
     for (const gpu of getAllGpus()) {
       if (gpu.psuSource) expect(gpu.psuSource.url).toMatch(/^https:\/\//);

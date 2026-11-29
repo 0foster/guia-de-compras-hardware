@@ -56,7 +56,7 @@
         "hdmi": "2.1",
         "displayPort": "2.1"
       },
-      "aiSummary": "",
+      "aiSummary": "A placa mais simples do catálogo: 69 FPS de média em 1080p com qualidade máxima, cerca de 7% abaixo da RTX 4060. Em 1440p fica abaixo de 50 FPS de média. Tem 8 GB de GDDR6 e consome 165 W.",
       "fps": {
         "1080p": {
           "avg": 69.0
@@ -146,7 +146,7 @@
         "displayPort": "2.0",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Geração anterior da Intel, com 16 GB de memória. Faz 67,8 FPS de média em 1080p, perto da RX 7600, e se sai melhor em 4K, onde a memória extra ajuda. A Arc B580, sucessora, é cerca de 13% mais rápida em 1080p e consome menos (190 W contra 225 W). A Intel não informa a fonte recomendada; o TechPowerUp indica no mínimo 550 W.",
       "fps": {
         "1080p": {
           "avg": 67.8
@@ -189,7 +189,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Placa de entrada da geração anterior da NVIDIA (RTX 40). Nos testes do TechPowerUp, faz 74 FPS de média em 1080p com qualidade máxima, cerca de 3% acima da RTX 5050, e consome só 115 W. A RTX 5060, da geração atual, é cerca de 21% mais rápida em 1080p.",
       "fps": {
         "1080p": {
           "avg": 74.4
@@ -231,7 +231,7 @@
         "hdmi": "2.1",
         "displayPort": "2.1"
       },
-      "aiSummary": "",
+      "aiSummary": "Mesmo chip da RX 7600, com 16 GB de memória em vez de 8 GB e clocks mais altos. Faz 74,2 FPS de média em 1080p, empatada com a RTX 4060; a memória extra pesa mais em 4K, onde fica cerca de 22% acima da RX 7600. Consome 190 W.",
       "fps": {
         "1080p": {
           "avg": 74.2
@@ -273,7 +273,7 @@
         "displayPort": "2.1",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "A placa da geração atual da Intel: 76 FPS de média em 1080p, cerca de 3% acima da RTX 4060, com a vantagem crescendo nas resoluções altas (cerca de 25% em 4K), ajudada pelos 12 GB de memória. A RTX 5060 é cerca de 19% mais rápida em 1080p. Consome 190 W.",
       "fps": {
         "1080p": {
           "avg": 76.4
@@ -362,7 +362,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Cerca de 26% mais rápida que a RTX 4060 em 1080p, com 93,8 FPS de média, praticamente o mesmo da RTX 5060. Os 8 GB de VRAM limitam em resoluções altas: em 4K, a versão de 16 GB é cerca de 7% mais rápida. A RTX 5060 Ti 8 GB, da geração atual, entrega cerca de 13% a mais em 1080p.",
       "fps": {
         "1080p": {
           "avg": 93.8
@@ -406,7 +406,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Mesmo chip da versão de 8 GB, com o dobro de memória. Em 1080p e 1440p as duas empatam; a diferença aparece em 4K, onde a de 16 GB é cerca de 7% mais rápida. Faz 67,9 FPS de média em 1440p; a RTX 5060 Ti 16 GB, sucessora, é cerca de 13% mais rápida nessa resolução.",
       "fps": {
         "1080p": {
           "avg": 94.9
@@ -449,7 +449,7 @@
         "hdmi": "2.1b",
         "displayPort": "2.1a"
       },
-      "aiSummary": "",
+      "aiSummary": "Nos 23 jogos em que rodou, empata com a RTX 5060 em 1080p (95,2 FPS de média) e fica cerca de 8% à frente em 4K. Consome 150 W e, junto com a versão de 16 GB, tem a menor fonte recomendada do catálogo (450 W). Os 8 GB de VRAM limitam em resoluções altas: a versão de 16 GB é cerca de 8% mais rápida em 4K. Travou em The Last of Us Pt. 1 no teste.",
       "fps": {
         "1080p": {
           "avg": 95.2
@@ -493,7 +493,7 @@
         "hdmi": "2.1b",
         "displayPort": "2.1a"
       },
-      "aiSummary": "",
+      "aiSummary": "Mesmo chip da versão de 8 GB, com o dobro de memória: cerca de 5% mais rápida em 1080p e 1440p e 8% em 4K. Nos 23 jogos em que rodou, faz 72,1 FPS de média em 1440p, cerca de 8% abaixo da RTX 5060 Ti 16 GB, consumindo 160 W, com fonte recomendada de 450 W. Travou em The Last of Us Pt. 1 no teste.",
       "fps": {
         "1080p": {
           "avg": 100.0
@@ -582,7 +582,7 @@
         "hdmi": "2.1",
         "displayPort": "2.1"
       },
-      "aiSummary": "",
+      "aiSummary": "Cerca de 46% mais rápida que a RX 7600 XT em 1440p, com 76,9 FPS de média, praticamente o mesmo da RTX 5060 Ti 16 GB (77,8 FPS). Tem 12 GB de GDDR6 e consome 245 W, mais que a RTX 5060 Ti (180 W).",
       "fps": {
         "1080p": {
           "avg": 104.4
@@ -671,7 +671,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Cerca de 32% mais rápida que a RTX 4060 Ti em 1440p, com 89,7 FPS de média em qualidade máxima, consumindo 200 W. Empata com a RX 7800 XT em 1440p. A RTX 5070, sucessora, é cerca de 17% mais rápida nessa resolução. Os números são da versão original, com memória GDDR6X.",
       "fps": {
         "1080p": {
           "avg": 122.6
@@ -715,7 +715,7 @@
         "hdmi": "2.1",
         "displayPort": "2.1"
       },
-      "aiSummary": "",
+      "aiSummary": "Empata com a RTX 4070 em 1440p (89,9 contra 89,7 FPS de média) e tem 16 GB de memória, contra 12 GB da NVIDIA. Fica cerca de 17% acima da RX 7700 XT. O consumo é maior: 263 W, contra 200 W da RTX 4070.",
       "fps": {
         "1080p": {
           "avg": 120.6
@@ -761,7 +761,7 @@
         "hdmi": "2.1",
         "displayPort": "2.1"
       },
-      "aiSummary": "",
+      "aiSummary": "Cerca de 10% mais rápida que a RX 7800 XT, com 99 FPS de média em 1440p, e 4% atrás da RTX 4070 Super. Tem 16 GB de GDDR6 e consome 260 W. A AMD não informa a fonte recomendada; o TechPowerUp indica no mínimo 650 W.",
       "fps": {
         "1080p": {
           "avg": 132.9
@@ -804,7 +804,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Cerca de 14% mais rápida que a RTX 4070 em 1440p, com 102,6 FPS de média, e consome 220 W. Fica cerca de 5% atrás da RTX 5070 e cerca de 4% à frente da RX 7900 GRE nessa resolução.",
       "fps": {
         "1080p": {
           "avg": 138.9
@@ -891,7 +891,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Faz 110,3 FPS de média em 1440p, cerca de 8% acima da RTX 4070 Super e praticamente empatada com a RTX 5070 (2% à frente em 1440p, empate em 4K). Consome 285 W, contra 250 W da 5070, e tem 12 GB de GDDR6X.",
       "fps": {
         "1080p": {
           "avg": 148.4
@@ -933,7 +933,7 @@
         "hdmi": "2.1b",
         "displayPort": "2.1a"
       },
-      "aiSummary": "",
+      "aiSummary": "Cerca de 5% mais rápida que a RTX 5070 em 1440p, com 114 FPS de média, e tem 16 GB de memória, contra 12 GB da NVIDIA. Consome 220 W. A RX 9070 XT é cerca de 10% mais rápida em 1440p.",
       "fps": {
         "1080p": {
           "avg": 151.6
@@ -975,7 +975,7 @@
         "hdmi": "2.1",
         "displayPort": "2.1"
       },
-      "aiSummary": "",
+      "aiSummary": "Faz 117 FPS de média em 1440p, cerca de 18% acima da RX 7900 GRE e praticamente empatada com a RTX 4070 Ti Super. Tem 20 GB de GDDR6, mais do que as concorrentes dessa faixa, e consome 315 W.",
       "fps": {
         "1080p": {
           "avg": 155.2
@@ -1018,7 +1018,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Tem 16 GB de memória e barramento de 256 bits, contra 12 GB e 192 bits da RTX 4070 Ti, e por isso abre vantagem nas resoluções altas: cerca de 10% à frente dela em 4K. Em 1440p faz 119,4 FPS de média, empatada com a RX 7900 XT. A RTX 5070 Ti é cerca de 10% mais rápida em 1440p.",
       "fps": {
         "1080p": {
           "avg": 158.3
@@ -1061,7 +1061,7 @@
         "hdmi": "2.1b",
         "displayPort": "2.1a"
       },
-      "aiSummary": "",
+      "aiSummary": "A placa mais rápida da geração atual da AMD: 125,5 FPS de média em 1440p e 74,5 FPS em 4K. Fica cerca de 6% atrás da RTX 5070 Ti e cerca de 10% acima da RX 9070. Tem 16 GB de GDDR6 e consome 304 W.",
       "fps": {
         "1080p": {
           "avg": 163.8
@@ -1149,7 +1149,7 @@
         "hdmi": "2.1",
         "displayPort": "2.1"
       },
-      "aiSummary": "",
+      "aiSummary": "A placa mais rápida da geração anterior da AMD: 134,7 FPS de média em 1440p e 81 FPS em 4K, empatada com a RTX 4080 e com a RTX 5070 Ti. Tem 24 GB de GDDR6, consome 355 W e pede fonte de 800 W. A RX 9070 XT, mais nova, fica cerca de 7% atrás em 1440p e consome menos.",
       "fps": {
         "1080p": {
           "avg": 173.4
@@ -1193,7 +1193,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Faz 138 FPS de média em 1440p e 81 FPS em 4K, com qualidade máxima e sem DLSS. Fica cerca de 4% acima da RTX 5070 Ti em 1440p e empata com a RX 7900 XTX em 4K. Consome 320 W e tem 16 GB de GDDR6X.",
       "fps": {
         "1080p": {
           "avg": 178.6
@@ -1237,7 +1237,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "Versão revisada da RTX 4080, com o chip completo e memória mais rápida. Na prática, fica só 1% a 2% acima da 4080: 139,6 FPS de média em 1440p e 82 FPS em 4K. A RTX 5080 é cerca de 10% mais rápida em 4K.",
       "fps": {
         "1080p": {
           "avg": 180.8
@@ -1326,7 +1326,7 @@
         "displayPort": "1.4a",
         "totalOutputs": 4
       },
-      "aiSummary": "",
+      "aiSummary": "A placa mais rápida da geração anterior: 172 FPS de média em 1440p e 106 FPS em 4K, cerca de 15% acima da RTX 5080. A RTX 5090 é cerca de 24% mais rápida em 4K. Tem 24 GB de GDDR6X, consome 450 W e pede fonte de 850 W.",
       "fps": {
         "1080p": {
           "avg": 215.4
