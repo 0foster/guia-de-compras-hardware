@@ -14,6 +14,7 @@ import type { Catalog } from '../../utils/catalog';
 import { RESOLUTIONS, type Resolution } from '../../utils/games';
 import { formatFps } from '../../utils/format';
 import { criteriaToQuery, describeCriteria, queryToCriteria, removeFilter } from '../../utils/criteria-url';
+import { BRANDS, GENERATIONS, type Brand, type Generation } from '../../utils/brands';
 
 /** Catálogo das GPUs embutido na página pelo index.astro. */
 const catalog = (window as unknown as { __GPU_CATALOG__?: Catalog }).__GPU_CATALOG__;
@@ -66,6 +67,7 @@ function initFilters() {
   function readCriteria(): Criteria {
     const c: Criteria = {};
     const games = new Set<string>();
+    const brands = new Set<Brand>();
 
     controls.forEach((el) => {
       const value = el.value;
@@ -85,6 +87,12 @@ function initFilters() {
         case 'category':
           if (value) c.category = value;
           break;
+        case 'brand':
+          if ((BRANDS as readonly string[]).includes(value)) brands.add(value as Brand);
+          break;
+        case 'generation':
+          if ((GENERATIONS as readonly string[]).includes(value)) c.generation = value as Generation;
+          break;
         case 'vram':
           if (parseInt(value, 10) > 0) c.minVram = parseInt(value, 10);
           break;
@@ -98,6 +106,8 @@ function initFilters() {
     });
 
     if (games.size) c.games = [...games];
+    // Todas as marcas marcadas equivale a nenhum filtro de marca.
+    if (brands.size && brands.size < BRANDS.length) c.brands = BRANDS.filter((b) => brands.has(b));
     return c;
   }
 
@@ -116,11 +126,13 @@ function initFilters() {
         el.value = value;
       } else if (el.type === 'checkbox') {
         if (filter === 'game') el.checked = (c.games ?? []).includes(el.value);
+        else if (filter === 'brand') el.checked = (c.brands ?? []).includes(el.value as Brand);
       } else if (el.type === 'radio') {
         if (filter === 'resolution') el.checked = el.value === (c.resolution ?? '');
         else if (filter === 'hz') el.checked = el.value === String(c.refreshRate ?? 0);
         else if (filter === 'vram') el.checked = el.value === String(c.minVram ?? 0);
         else if (filter === 'category') el.checked = el.value === (c.category ?? '');
+        else if (filter === 'generation') el.checked = el.value === (c.generation ?? '');
       }
     });
   }

@@ -1,44 +1,40 @@
 ---
+import type { Gpu } from '../../utils/gpu';
+import { BRAND_INFO } from '../../utils/brands';
+
 interface Props {
-  vram: number;
-  vramType: string;
-  tdp: number;
-  cudaCores: number;
-  baseClock: number;
-  boostClock: number;
-  memoryBus: number;
-  memoryBandwidth: number;
-  pciExpress: string;
-  recommendedPsu: number;
-  displayOutputs: {
-    hdmi: string;
-    displayPort: string;
-    totalOutputs: number;
-  };
+  gpu: Gpu;
 }
 
-const props = Astro.props;
+const { gpu } = Astro.props;
+const brand = BRAND_INFO[gpu.brand];
+const nf = (n: number) => n.toLocaleString('pt-BR');
 
-const specs = [
+type Item = { label: string; value: string };
+const optional = (label: string, value: number | undefined, unit: string): Item[] =>
+  value ? [{ label, value: `${value} ${unit}` }] : [];
+
+const specs: { group: string; items: Item[] }[] = [
   { group: 'Memória', items: [
-    { label: 'VRAM', value: `${props.vram} GB ${props.vramType}` },
-    { label: 'Barramento de Memória', value: `${props.memoryBus}-bit` },
-    { label: 'Largura de Banda', value: `${props.memoryBandwidth} GB/s` },
+    { label: 'VRAM', value: `${gpu.vram} GB ${gpu.vramType}` },
+    { label: 'Barramento de Memória', value: `${gpu.memoryBus}-bit` },
+    { label: 'Largura de Banda', value: `${gpu.memoryBandwidth} GB/s` },
   ]},
   { group: 'Performance', items: [
-    { label: 'CUDA Cores', value: props.cudaCores.toLocaleString('pt-BR') },
-    { label: 'Clock Base', value: `${props.baseClock} MHz` },
-    { label: 'Clock Boost', value: `${props.boostClock} MHz` },
+    { label: brand.shaderLabel, value: nf(gpu.shaderUnits) },
+    ...optional('Clock Base', gpu.baseClock, 'MHz'),
+    ...optional('Clock de Jogo', gpu.gameClock, 'MHz'),
+    { label: gpu.brand === 'Intel' ? 'Clock Gráfico' : 'Clock Boost', value: `${gpu.boostClock} MHz` },
   ]},
   { group: 'Energia', items: [
-    { label: 'Consumo da placa (TGP)', value: `${props.tdp} W` },
-    { label: 'Fonte recomendada', value: `${props.recommendedPsu} W` },
+    { label: `Consumo da placa (${brand.powerLabel})`, value: `${gpu.tdp} W` },
+    { label: gpu.psuSource ? 'Fonte recomendada (review)' : 'Fonte recomendada', value: `${gpu.recommendedPsu} W` },
   ]},
   { group: 'Conectividade', items: [
-    { label: 'PCIe', value: props.pciExpress },
-    { label: 'HDMI', value: props.displayOutputs.hdmi },
-    { label: 'DisplayPort', value: props.displayOutputs.displayPort },
-    { label: 'Total de Saídas', value: `${props.displayOutputs.totalOutputs}` },
+    { label: 'PCIe', value: gpu.pciExpress },
+    { label: 'HDMI', value: gpu.displayOutputs.hdmi },
+    { label: 'DisplayPort', value: gpu.displayOutputs.displayPort },
+    { label: 'Total de Saídas', value: gpu.displayOutputs.totalOutputs ? `${gpu.displayOutputs.totalOutputs}` : 'Varia por modelo' },
   ]},
 ];
 ---

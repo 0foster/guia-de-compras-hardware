@@ -71,3 +71,30 @@ describe('describeCriteria / removeFilter', () => {
     expect(removeFilter(example, 'res')).not.toHaveProperty('resolution');
   });
 });
+
+describe('marca e geração na URL', () => {
+  it('ida e volta: marca=amd,intel&geracao=anterior', () => {
+    const c: Criteria = { brands: ['AMD', 'Intel'], generation: 'previous' };
+    const q = criteriaToQuery(c);
+    expect(q).toBe('marca=amd,intel&geracao=anterior');
+    expect(queryToCriteria(q, catalog)).toEqual(c);
+  });
+
+  it('ignora marca e geração inválidas; todas as marcas = sem filtro', () => {
+    expect(queryToCriteria('marca=nvidia,xpto&geracao=futura', catalog)).toEqual({ brands: ['NVIDIA'] });
+    expect(queryToCriteria('marca=nvidia,amd,intel', catalog)).toEqual({});
+    expect(queryToCriteria('marca=AMD,amd', catalog)).toEqual({ brands: ['AMD'] });
+  });
+
+  it('etiquetas e remoção', () => {
+    const c: Criteria = { brands: ['NVIDIA', 'AMD'], generation: 'current' };
+    expect(describeCriteria(c, catalog)).toEqual([
+      { key: 'marca:NVIDIA', label: 'NVIDIA' },
+      { key: 'marca:AMD', label: 'AMD' },
+      { key: 'geracao', label: 'Geração atual' },
+    ]);
+    expect(removeFilter(c, 'marca:NVIDIA')).toEqual({ brands: ['AMD'], generation: 'current' });
+    expect(removeFilter({ brands: ['AMD'] }, 'marca:AMD')).toEqual({});
+    expect(removeFilter(c, 'geracao')).toEqual({ brands: ['NVIDIA', 'AMD'] });
+  });
+});

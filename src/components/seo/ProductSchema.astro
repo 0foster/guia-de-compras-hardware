@@ -18,7 +18,7 @@ const schema: Record<string, unknown> = {
   '@type': 'Product',
   name: gpu.name,
   description: gpu.metaDescription,
-  brand: { '@type': 'Brand', name: 'NVIDIA' },
+  brand: { '@type': 'Brand', name: gpu.brand },
   category: 'Placa de Vídeo',
 };
 

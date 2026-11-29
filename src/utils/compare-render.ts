@@ -6,7 +6,7 @@
  * placas). As ações usam atributos `data-action`, tratados por compare-page.ts.
  */
 import type { Catalog, CatalogGpu } from './catalog';
-import { RESOLUTIONS, type Resolution } from './games';
+import { RESOLUTIONS, reviewsFor, type Resolution } from './games';
 import {
   compareAverageFps,
   compareGames,
@@ -18,6 +18,7 @@ import {
   type CompareGroup,
   type CompareRow,
 } from './compare';
+import { BRANDS, BRAND_INFO, GENERATIONS, sameBrand } from './brands';
 
 export interface CompareState {
   slugs: string[];
@@ -25,14 +26,25 @@ export interface CompareState {
   onlyDiff: boolean;
 }
 
-const SPECS_SOURCE_URL = 'https://www.nvidia.com/en-us/geforce/graphics-cards/compare/';
-const FPS_SOURCE_URLS = [
-  'https://www.techpowerup.com/review/gigabyte-geforce-rtx-5050-gaming-oc/',
-  'https://www.techpowerup.com/review/pny-geforce-rtx-5070-ti-epic-x-rgb-plus-oc/',
-];
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const link = (url: string, text: string) =>
+  `<a class="underline" href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+
+/** Fontes das especificações, por marca: "NVIDIA (RTX 5070, RTX 5080), AMD (RX 9070)". */
+export function specsSourcesHtml(gpus: CatalogGpu[]): string {
+  return BRANDS.filter((b) => gpus.some((g) => g.brand === b))
+    .map((brand) => {
+      const ofBrand = gpus.filter((g) => g.brand === brand);
+      const urls = new Set(ofBrand.map((g) => g.specsUrl));
+      // Mesma página para todas as placas da marca (ex.: comparativo da NVIDIA): um link só.
+      if (urls.size === 1) return link(ofBrand[0].specsUrl, BRAND_INFO[brand].specsSourceName);
+      return `${BRAND_INFO[brand].specsSourceName} (${ofBrand.map((g) => link(g.specsUrl, g.shortName)).join(', ')})`;
+    })
+    .join(', ');
+}
 
 /** Coluna fixa à esquerda (nomes das linhas), com fundo para cobrir a rolagem lateral. */
 const STICKY_COL = 'sticky left-0 z-10 bg-white dark:bg-gray-950';
@@ -77,12 +89,31 @@ function renderGroups(groups: CompareGroup[], columns: number, extraCol: boolean
     .join('');
 }
 
+/** Grupos do seletor: por marca e série, geração atual primeiro (ex.: "NVIDIA RTX 50", "NVIDIA RTX 40"). */
+export function gpuGroups(catalog: Catalog): { label: string; gpus: CatalogGpu[] }[] {
+  const groups: { label: string; gpus: CatalogGpu[] }[] = [];
+  for (const brand of BRANDS) {
+    for (const generation of GENERATIONS) {
+      const series = [...new Set(catalog.gpus.filter((g) => g.brand === brand && g.generation === generation).map((g) => g.series))];
+      for (const s of series) {
+        groups.push({ label: `${brand} ${s}`, gpus: catalog.gpus.filter((g) => g.brand === brand && g.series === s) });
+      }
+    }
+  }
+  return groups;
+}
+
 function gpuOptions(catalog: Catalog, selectedSlug: string | null, taken: string[]): string {
-  return catalog.gpus
-    .map((g) => {
-      const selected = g.slug === selectedSlug ? ' selected' : '';
-      const disabled = g.slug !== selectedSlug && taken.includes(g.slug) ? ' disabled' : '';
-      return `<option value="${esc(g.slug)}"${selected}${disabled}>${esc(g.shortName)}</option>`;
+  return gpuGroups(catalog)
+    .map(({ label, gpus }) => {
+      const options = gpus
+        .map((g) => {
+          const selected = g.slug === selectedSlug ? ' selected' : '';
+          const disabled = g.slug !== selectedSlug && taken.includes(g.slug) ? ' disabled' : '';
+          return `<option value="${esc(g.slug)}"${selected}${disabled}>${esc(g.shortName)}</option>`;
+        })
+        .join('');
+      return `<optgroup label="${esc(label)}">${options}</optgroup>`;
     })
     .join('');
 }
@@ -184,10 +215,21 @@ export function renderCompare(state: CompareState, catalog: Catalog): string {
   const specs = renderGroups(compareSpecs(gpus), columns, extraCol, state.onlyDiff);
   const games = renderGroups(compareGames(gpus, catalog, state.res), columns, extraCol, state.onlyDiff);
 
-  const fpsNote = `<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Qualidade máxima, resolução nativa, sem ray tracing e sem DLSS/FSR. Fonte: TechPowerUp (${FPS_SOURCE_URLS.map(
-    (u, i) => `<a class="underline" href="${u}" target="_blank" rel="noopener">review ${i + 1}</a>`,
-  ).join(', ')}), mesma máquina de teste.</p>`;
-  const specsNote = `<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Especificações oficiais de referência. Fonte: <a class="underline" href="${SPECS_SOURCE_URL}" target="_blank" rel="noopener">NVIDIA</a>. Em verde, o melhor valor de cada linha.</p>`;
+  // Só os reviews de onde saíram os números das placas escolhidas.
+  const fpsUrls = [...new Set(gpus.flatMap((g) => reviewsFor(g.slug).map((r) => r.url)))];
+  const fpsNote = `<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Qualidade máxima, resolução nativa, sem ray tracing e sem DLSS/FSR. Fonte: TechPowerUp (${fpsUrls
+    .map((u, i) => link(u, `review ${i + 1}`))
+    .join(', ')}), mesma máquina de teste.</p>`;
+  const psuFromReview = gpus.filter((g) => g.psuSource);
+  const psuNote = psuFromReview.length
+    ? ` Fonte recomendada marcada com "(review)": o fabricante não informa; valor de ${psuFromReview
+        .map((g) => `${esc(g.shortName)}: ${link(g.psuSource!.url, g.psuSource!.name)}`)
+        .join('; ')}.`
+    : '';
+  const brandNote = sameBrand(gpus)
+    ? ''
+    : ' Unidades de processamento e clocks de marcas diferentes não se comparam diretamente, por isso essas linhas não têm destaque.';
+  const specsNote = `<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Especificações oficiais de referência. Fonte: ${specsSourcesHtml(gpus)}. Em verde, o melhor valor de cada linha.${brandNote}${psuNote}</p>`;
 
   return `${renderControls(state)}
   ${section('Veredito', verdictHtml)}
@@ -196,7 +238,7 @@ export function renderCompare(state: CompareState, catalog: Catalog): string {
     <div class="min-w-[36rem]">
       ${renderHeader(gpus, catalog, columns, extraCol)}
       <div class="mt-6">
-        ${section('FPS médio (24 jogos)', table(avgRows), fpsNote)}
+        ${section('FPS médio', table(avgRows), fpsNote)}
         ${section('Especificações', table(specs), specsNote)}
         ${section(`FPS por jogo · ${state.res}`, table(games), fpsNote)}
       </div>

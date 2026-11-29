@@ -10,9 +10,11 @@ interface Props {
   };
   /** Observação específica da GPU (ex.: modelo testado com overclock de fábrica). */
   note?: string | null;
+  /** Jogos com dados para esta placa (menos de 24 se ela travou em algum no teste). */
+  gameCount?: number;
 }
 
-const { fps, note } = Astro.props;
+const { fps, note, gameCount = 24 } = Astro.props;
 const source = gpuData.sources.benchmarks;
 
 const resolutions = ['1080p', '1440p', '4K'] as const;
@@ -48,7 +50,7 @@ const publishedBR = new Date(`${source.published}T12:00:00`).toLocaleDateString(
   ))}
 
   <p class="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-    Média de FPS em 24 jogos, com {source.settings.charAt(0).toLowerCase() + source.settings.slice(1)}
+    Média de FPS em {gameCount} jogos, com {source.settings.charAt(0).toLowerCase() + source.settings.slice(1)}
     Máquina de teste: {source.testSystem}.
     {note && <>{note} </>}
     Fonte:{' '}

@@ -31,9 +31,17 @@ describe('GameFpsTable', () => {
     expect(cs2.find('[data-res="4K"]').text()).toContain('157,8 FPS');
   });
 
-  it('cites the source', async () => {
+  it('cites the review the numbers came from', async () => {
     const $ = await render({ gpuSlug: 'rtx-5070' });
-    expect($('a[href*="techpowerup.com/review/"]').length).toBe(2);
+    expect($('a[href*="techpowerup.com/review/"]').length).toBe(1);
+    expect($('a[href*="pny-geforce-rtx-5070-ti"]').length).toBe(1);
+  });
+
+  it('shows "Sem dados" in a game the GPU crashed in, and explains it', async () => {
+    const $ = await render({ gpuSlug: 'rx-9060-xt' });
+    expect($('[data-game]').length).toBe(24);
+    expect($('[data-game="the-last-of-us-pt-1"] [data-no-data]').length).toBe(3);
+    expect($.text()).toContain('a placa travou nesse jogo durante o teste');
   });
 
   it('renders nothing for an unknown GPU', async () => {

@@ -57,7 +57,7 @@ describe('GpuCard', () => {
     expect(html).toContain('4K');
   });
 
-  it('shows "Consultar preço" when in stock', async () => {
+  it('shows "Consultar preço" when in stock and with a buy link', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(GpuCard, {
       props: {
@@ -68,6 +68,7 @@ describe('GpuCard', () => {
         aiSummary: 'GPU excelente.',
         fpsAvgIdeal: 169,
         inStock: true,
+        hasBuyLink: true,
       },
     });
 
@@ -164,5 +165,30 @@ describe('GpuCard', () => {
     expect(card.attr('data-vram')).toBe('16');
     expect(card.attr('data-price-min')).toBeUndefined();
     expect(card.attr('data-resolution')).toBe('1440p,4K');
+  });
+});
+
+describe('GpuCard: marca, geração e preço', () => {
+  const base = { slug: 'x', shortName: 'RX 7800 XT', vram: 16, targetResolution: ['1440p'], aiSummary: '', fpsAvgIdeal: 90 };
+  const render = async (props: Record<string, unknown>) => {
+    const container = await AstroContainer.create();
+    return cheerio.load(await container.renderToString(GpuCard, { props: { ...base, ...props } }));
+  };
+
+  it('mostra a marca e a etiqueta "Geração anterior"', async () => {
+    const $ = await render({ brand: 'AMD', generation: 'previous' });
+    expect($('[data-card-brand]').text()).toBe('AMD');
+    expect($('[data-card-generation]').text().trim()).toBe('Geração anterior');
+    expect($('article').attr('data-brand')).toBe('AMD');
+  });
+
+  it('geração atual não ganha etiqueta', async () => {
+    const $ = await render({ brand: 'NVIDIA', generation: 'current' });
+    expect($('[data-card-generation]').length).toBe(0);
+  });
+
+  it('"Consultar preço" só aparece quando há link de compra', async () => {
+    expect((await render({ hasBuyLink: true })).text()).toContain('Consultar preço');
+    expect((await render({ hasBuyLink: false })).text()).not.toContain('Consultar preço');
   });
 });
