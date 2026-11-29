@@ -1,14 +1,13 @@
 ---
-import { getGpuBySlug } from '../../utils/gpu';
+import type { Gpu } from '../../utils/gpu';
 
 interface Props {
-  stepDown?: string;
-  stepUp?: string;
+  /** Vizinhas na ordem do catálogo (ver getAdjacentGpus). */
+  stepDown?: Gpu;
+  stepUp?: Gpu;
 }
 
-const { stepDown, stepUp } = Astro.props;
-const gpuDown = stepDown ? getGpuBySlug(stepDown) : undefined;
-const gpuUp = stepUp ? getGpuBySlug(stepUp) : undefined;
+const { stepDown: gpuDown, stepUp: gpuUp } = Astro.props;
 
 // Don't render if neither adjacent GPU exists in the database
 if (!gpuDown && !gpuUp) return;

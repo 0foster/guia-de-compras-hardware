@@ -10,9 +10,10 @@ import AdjacentGpus from '../../components/gpu/AdjacentGpus.astro';
 import ProductSchema from '../../components/seo/ProductSchema.astro';
 import CompareTray from '../../components/compare/CompareTray.astro';
 import BreadcrumbSchema from '../../components/seo/BreadcrumbSchema.astro';
-import { getAllGpus, getAffiliateLinks, getGpuBySlug } from '../../utils/gpu';
+import { getAdjacentGpus, getAllGpus, getAffiliateLinks, specsSources } from '../../utils/gpu';
+import { getGames } from '../../utils/games';
+import { BRAND_INFO } from '../../utils/brands';
 import { compareUrl } from '../../utils/compare';
-import gpuData from '../../data/gpus.json';
 import { formatFps } from '../../utils/format';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
@@ -28,9 +29,11 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { gpu } = Astro.props as Props;
 const links = getAffiliateLinks(gpu.slug);
-const compareWith = [gpu.adjacentGpus.stepDown, gpu.adjacentGpus.stepUp]
-  .map((slug) => (slug ? getGpuBySlug(slug) : undefined))
-  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+const adjacent = getAdjacentGpus(gpu.slug);
+const compareWith = [adjacent.stepDown, adjacent.stepUp].filter((g): g is NonNullable<typeof g> => Boolean(g));
+const gameCount = getGames().filter((g) => g.fps[gpu.slug]).length;
+const brandName = BRAND_INFO[gpu.brand].specsSourceName;
+const specsSourceName = specsSources[gpu.brand]?.name ?? brandName;
 ---
 
 <BaseLayout
@@ -114,7 +117,7 @@ const compareWith = [gpu.adjacentGpus.stepDown, gpu.adjacentGpus.stepUp]
       <!-- Benchmarks -->
       <section class="mb-8">
         <h2 class="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">FPS Médio por Resolução</h2>
-        <FpsBenchmark fps={gpu.fps} note={gpu.benchmarkNote} />
+        <FpsBenchmark fps={gpu.fps} note={gpu.benchmarkNote} gameCount={gameCount} />
       </section>
 
       <!-- FPS por jogo -->
@@ -126,30 +129,24 @@ const compareWith = [gpu.adjacentGpus.stepDown, gpu.adjacentGpus.stepUp]
       <!-- Specs -->
       <section class="mb-8">
         <h2 class="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">Especificações Técnicas</h2>
-        <GpuSpecTable
-          vram={gpu.vram}
-          vramType={gpu.vramType}
-          tdp={gpu.tdp}
-          cudaCores={gpu.cudaCores}
-          baseClock={gpu.baseClock}
-          boostClock={gpu.boostClock}
-          memoryBus={gpu.memoryBus}
-          memoryBandwidth={gpu.memoryBandwidth}
-          pciExpress={gpu.pciExpress}
-          recommendedPsu={gpu.recommendedPsu}
-          displayOutputs={gpu.displayOutputs}
-        />
+        <GpuSpecTable gpu={gpu} />
         <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-          Especificações oficiais de referência da NVIDIA. Modelos de outras marcas podem ter clocks, consumo e saídas diferentes.
+          Especificações oficiais de referência da {brandName}. Modelos de outras marcas podem ter clocks, consumo e saídas diferentes.
           Fonte:{' '}
-          <a href={gpuData.sources.specs.url} target="_blank" rel="noopener" class="underline hover:text-gray-700 dark:hover:text-gray-200">NVIDIA</a>.
+          <a href={gpu.specsUrl} target="_blank" rel="noopener" title={specsSourceName} class="underline hover:text-gray-700 dark:hover:text-gray-200">{brandName}</a>.
+          {gpu.psuSource && (
+            <>
+              {' '}A {brandName} não informa a fonte recomendada desta placa; o valor é de{' '}
+              <a href={gpu.psuSource.url} target="_blank" rel="noopener" class="underline hover:text-gray-700 dark:hover:text-gray-200">{gpu.psuSource.name}</a>.
+            </>
+          )}
         </p>
       </section>
 
       <!-- Adjacent GPUs -->
       <section class="mb-8">
         <h2 class="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">Compare</h2>
-        <AdjacentGpus stepDown={gpu.adjacentGpus.stepDown} stepUp={gpu.adjacentGpus.stepUp} />
+        <AdjacentGpus stepDown={adjacent.stepDown} stepUp={adjacent.stepUp} />
         {compareWith.length > 0 && (
           <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <span class="text-gray-500 dark:text-gray-400">Comparar lado a lado:</span>

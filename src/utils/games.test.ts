@@ -26,11 +26,15 @@ describe('games data', () => {
     }
   });
 
-  it('the average across the 24 games matches the published average FPS of each GPU', () => {
+  it('the average across the tested games matches the average FPS of each GPU', () => {
     // Conferência de leitura: o FPS médio do TechPowerUp é a média aritmética dos 24 jogos.
+    // Jogo em que a placa travou (null) fica fora da média dela.
     for (const gpu of getAllGpus()) {
       for (const res of RESOLUTIONS) {
-        const values = getGames().map((g) => g.fps[gpu.slug][res]);
+        const values = getGames()
+          .map((g) => g.fps[gpu.slug])
+          .filter((f) => f !== null)
+          .map((f) => f[res]);
         const mean = values.reduce((a, b) => a + b, 0) / values.length;
         expect(Math.round(mean * 10) / 10, `${gpu.slug} ${res}`).toBe(gpu.fps[res].avg);
       }

@@ -140,7 +140,9 @@ export function fpsMetric(gpu: CatalogGpu, c: Criteria, catalog: Catalog): FpsMe
     }
   }
 
-  return { value: gpu.fps[resolution], resolution, scope: 'average', label: `média de ${catalog.games.length} jogos` };
+  // Placas que travaram em algum jogo têm média sobre menos jogos.
+  const tested = Object.keys(gpu.gameFps).length || catalog.games.length;
+  return { value: gpu.fps[resolution], resolution, scope: 'average', label: `média de ${tested} jogos` };
 }
 
 export function evaluate(gpu: CatalogGpu, c: Criteria, catalog: Catalog): Evaluation {

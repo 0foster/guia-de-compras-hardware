@@ -1,10 +1,12 @@
 {
   "sources": {
     "specs": {
-      "name": "NVIDIA — Compare 50 Series Specs",
-      "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
-      "retrieved": "2026-11-23",
-      "notes": "Clocks em GHz convertidos para MHz. 'tdp' guarda o Total Graphics Power (TGP). 'recommendedPsu' é o Required System Power. A NVIDIA não informa a largura de lanes PCIe, só a geração."
+      "NVIDIA": {
+        "name": "NVIDIA — Compare 50 Series Specs",
+        "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+        "retrieved": "2026-11-23",
+        "notes": "Clocks em GHz convertidos para MHz. 'tdp' guarda o Total Graphics Power (TGP). 'recommendedPsu' é o Required System Power. A NVIDIA não informa a largura de lanes PCIe, só a geração."
+      }
     },
     "benchmarks": {
       "name": "TechPowerUp — NVIDIA GeForce RTX 5050 8 GB Review, página Average FPS (24 jogos)",
@@ -20,6 +22,9 @@
       "slug": "rtx-5050",
       "name": "NVIDIA GeForce RTX 5050",
       "shortName": "RTX 5050",
+      "brand": "NVIDIA",
+      "series": "RTX 50",
+      "generation": "current",
       "releaseYear": 2025,
       "performanceTier": 1,
       "targetResolution": [
@@ -28,7 +33,7 @@
       "vram": 8,
       "vramType": "GDDR6",
       "tdp": 130,
-      "cudaCores": 2560,
+      "shaderUnits": 2560,
       "baseClock": 2310,
       "boostClock": 2570,
       "memoryBus": 128,
@@ -53,17 +58,17 @@
         }
       },
       "benchmarkNote": "Modelo testado: Gigabyte RTX 5050 Gaming OC, com overclock de fábrica.",
-      "adjacentGpus": {
-        "stepDown": "",
-        "stepUp": "rtx-5060"
-      },
       "inStock": true,
-      "metaDescription": "RTX 5050: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil."
+      "metaDescription": "RTX 5050: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
       "slug": "rtx-5060",
       "name": "NVIDIA GeForce RTX 5060",
       "shortName": "RTX 5060",
+      "brand": "NVIDIA",
+      "series": "RTX 50",
+      "generation": "current",
       "releaseYear": 2025,
       "performanceTier": 2,
       "targetResolution": [
@@ -73,7 +78,7 @@
       "vram": 8,
       "vramType": "GDDR7",
       "tdp": 145,
-      "cudaCores": 3840,
+      "shaderUnits": 3840,
       "baseClock": 2280,
       "boostClock": 2500,
       "memoryBus": 128,
@@ -98,17 +103,17 @@
         }
       },
       "benchmarkNote": null,
-      "adjacentGpus": {
-        "stepDown": "rtx-5050",
-        "stepUp": "rtx-5060-ti-8gb"
-      },
       "inStock": true,
-      "metaDescription": "RTX 5060: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil."
+      "metaDescription": "RTX 5060: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
       "slug": "rtx-5060-ti-8gb",
       "name": "NVIDIA GeForce RTX 5060 Ti 8 GB",
       "shortName": "RTX 5060 Ti 8GB",
+      "brand": "NVIDIA",
+      "series": "RTX 50",
+      "generation": "current",
       "releaseYear": 2025,
       "performanceTier": 2,
       "targetResolution": [
@@ -118,7 +123,7 @@
       "vram": 8,
       "vramType": "GDDR7",
       "tdp": 180,
-      "cudaCores": 4608,
+      "shaderUnits": 4608,
       "baseClock": 2410,
       "boostClock": 2570,
       "memoryBus": 128,
@@ -143,17 +148,17 @@
         }
       },
       "benchmarkNote": null,
-      "adjacentGpus": {
-        "stepDown": "rtx-5060",
-        "stepUp": "rtx-5060-ti"
-      },
       "inStock": true,
-      "metaDescription": "RTX 5060 Ti 8GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil."
+      "metaDescription": "RTX 5060 Ti 8GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
       "slug": "rtx-5060-ti",
       "name": "NVIDIA GeForce RTX 5060 Ti 16 GB",
       "shortName": "RTX 5060 Ti 16GB",
+      "brand": "NVIDIA",
+      "series": "RTX 50",
+      "generation": "current",
       "releaseYear": 2025,
       "performanceTier": 2,
       "targetResolution": [
@@ -163,7 +168,7 @@
       "vram": 16,
       "vramType": "GDDR7",
       "tdp": 180,
-      "cudaCores": 4608,
+      "shaderUnits": 4608,
       "baseClock": 2410,
       "boostClock": 2570,
       "memoryBus": 128,
@@ -188,17 +193,17 @@
         }
       },
       "benchmarkNote": null,
-      "adjacentGpus": {
-        "stepDown": "rtx-5060-ti-8gb",
-        "stepUp": "rtx-5070"
-      },
       "inStock": true,
-      "metaDescription": "RTX 5060 Ti 16GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil."
+      "metaDescription": "RTX 5060 Ti 16GB: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
       "slug": "rtx-5070",
       "name": "NVIDIA GeForce RTX 5070",
       "shortName": "RTX 5070",
+      "brand": "NVIDIA",
+      "series": "RTX 50",
+      "generation": "current",
       "releaseYear": 2025,
       "performanceTier": 3,
       "targetResolution": [
@@ -207,7 +212,7 @@
       "vram": 12,
       "vramType": "GDDR7",
       "tdp": 250,
-      "cudaCores": 6144,
+      "shaderUnits": 6144,
       "baseClock": 2330,
       "boostClock": 2510,
       "memoryBus": 192,
@@ -232,17 +237,17 @@
         }
       },
       "benchmarkNote": null,
-      "adjacentGpus": {
-        "stepDown": "rtx-5060-ti",
-        "stepUp": "rtx-5070-ti"
-      },
       "inStock": true,
-      "metaDescription": "RTX 5070: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil."
+      "metaDescription": "RTX 5070: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
       "slug": "rtx-5070-ti",
       "name": "NVIDIA GeForce RTX 5070 Ti",
       "shortName": "RTX 5070 Ti",
+      "brand": "NVIDIA",
+      "series": "RTX 50",
+      "generation": "current",
       "releaseYear": 2025,
       "performanceTier": 3,
       "targetResolution": [
@@ -252,7 +257,7 @@
       "vram": 16,
       "vramType": "GDDR7",
       "tdp": 300,
-      "cudaCores": 8960,
+      "shaderUnits": 8960,
       "baseClock": 2300,
       "boostClock": 2450,
       "memoryBus": 256,
@@ -277,17 +282,17 @@
         }
       },
       "benchmarkNote": null,
-      "adjacentGpus": {
-        "stepDown": "rtx-5070",
-        "stepUp": "rtx-5080"
-      },
       "inStock": true,
-      "metaDescription": "RTX 5070 Ti: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil."
+      "metaDescription": "RTX 5070 Ti: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
       "slug": "rtx-5080",
       "name": "NVIDIA GeForce RTX 5080",
       "shortName": "RTX 5080",
+      "brand": "NVIDIA",
+      "series": "RTX 50",
+      "generation": "current",
       "releaseYear": 2025,
       "performanceTier": 4,
       "targetResolution": [
@@ -297,7 +302,7 @@
       "vram": 16,
       "vramType": "GDDR7",
       "tdp": 360,
-      "cudaCores": 10752,
+      "shaderUnits": 10752,
       "baseClock": 2300,
       "boostClock": 2620,
       "memoryBus": 256,
@@ -322,17 +327,17 @@
         }
       },
       "benchmarkNote": null,
-      "adjacentGpus": {
-        "stepDown": "rtx-5070-ti",
-        "stepUp": "rtx-5090"
-      },
       "inStock": true,
-      "metaDescription": "RTX 5080: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil."
+      "metaDescription": "RTX 5080: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     },
     {
       "slug": "rtx-5090",
       "name": "NVIDIA GeForce RTX 5090",
       "shortName": "RTX 5090",
+      "brand": "NVIDIA",
+      "series": "RTX 50",
+      "generation": "current",
       "releaseYear": 2025,
       "performanceTier": 5,
       "targetResolution": [
@@ -341,7 +346,7 @@
       "vram": 32,
       "vramType": "GDDR7",
       "tdp": 575,
-      "cudaCores": 21760,
+      "shaderUnits": 21760,
       "baseClock": 2010,
       "boostClock": 2410,
       "memoryBus": 512,
@@ -366,12 +371,9 @@
         }
       },
       "benchmarkNote": null,
-      "adjacentGpus": {
-        "stepDown": "rtx-5080",
-        "stepUp": ""
-      },
       "inStock": true,
-      "metaDescription": "RTX 5090: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil."
+      "metaDescription": "RTX 5090: especificações oficiais, FPS médio em 1080p, 1440p e 4K e onde comprar no Brasil.",
+      "specsUrl": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
     }
   ]
 }

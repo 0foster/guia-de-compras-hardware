@@ -11,7 +11,7 @@ describe('buildCatalog', () => {
 
   it('carries the official specs and average FPS of each GPU', () => {
     const gpu = catalog.gpus.find((g) => g.slug === 'rtx-5070-ti')!;
-    expect(gpu).toMatchObject({ vram: 16, tdp: 300, recommendedPsu: 750, cudaCores: 8960 });
+    expect(gpu).toMatchObject({ vram: 16, tdp: 300, recommendedPsu: 750, shaderUnits: 8960, brand: 'NVIDIA', generation: 'current' });
     expect(gpu.fps).toEqual({ '1080p': 171.5, '1440p': 133.1, '4K': 79.5 });
     expect(gpu.targetResolution[0]).toBe('1440p');
   });

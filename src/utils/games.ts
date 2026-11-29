@@ -14,8 +14,11 @@ export interface Game {
   slug: string;
   name: string;
   category: string;
-  /** FPS por GPU (slug da GPU → FPS por resolução). */
-  fps: Record<string, FpsByResolution>;
+  /**
+   * FPS por GPU (slug da GPU → FPS por resolução). `null` = a placa travou nesse
+   * jogo no teste: o jogo fica "sem dados" para ela e fora das médias dela.
+   */
+  fps: Record<string, FpsByResolution | null>;
 }
 
 export interface GameFps {
@@ -52,7 +55,7 @@ export function getGameFpsByCategory(gpuSlug: string): CategoryWithGames[] {
       category,
       games: games
         .filter((g) => g.category === category.slug && g.fps[gpuSlug])
-        .map((g) => ({ slug: g.slug, name: g.name, fps: g.fps[gpuSlug] })),
+        .map((g) => ({ slug: g.slug, name: g.name, fps: g.fps[gpuSlug] as FpsByResolution })),
     }))
     .filter((group) => group.games.length > 0);
 }

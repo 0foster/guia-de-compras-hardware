@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { getAllGpus, getGpuBySlug, getAffiliateLinks } from './gpu';
+import { getAllGpus, getGpuBySlug, getAffiliateLinks, getAdjacentGpus, specsSources } from './gpu';
+import { BRANDS, GENERATIONS } from './brands';
 import gpuData from '../data/gpus.json';
 
 describe('getAllGpus', () => {
@@ -41,35 +42,31 @@ describe('getAllGpus', () => {
     }
   });
 
-  it('GPUs are in ascending performance order', () => {
+  it('GPUs are in ascending performance order (average FPS at 1440p)', () => {
     const gpus = getAllGpus();
     for (let i = 1; i < gpus.length; i++) {
-      expect(gpus[i].performanceTier).toBeGreaterThanOrEqual(
-        gpus[i - 1].performanceTier,
-      );
+      expect(gpus[i].fps['1440p'].avg).toBeGreaterThanOrEqual(gpus[i - 1].fps['1440p'].avg);
     }
   });
 
-  it('every GPU has valid adjacentGpus references', () => {
-    const gpus = getAllGpus();
-    const slugs = new Set(gpus.map((g) => g.slug));
-
-    for (const gpu of gpus) {
-      if (gpu.adjacentGpus.stepDown) {
-        expect(slugs.has(gpu.adjacentGpus.stepDown)).toBe(true);
-      }
-      if (gpu.adjacentGpus.stepUp) {
-        expect(slugs.has(gpu.adjacentGpus.stepUp)).toBe(true);
-      }
+  it('every GPU has a brand, series, generation and official specs page', () => {
+    for (const gpu of getAllGpus()) {
+      expect(BRANDS).toContain(gpu.brand);
+      expect(GENERATIONS).toContain(gpu.generation);
+      expect(gpu.series).toBeTruthy();
+      expect(gpu.specsUrl).toMatch(/^https:\/\//);
+      expect(gpu.shaderUnits).toBeGreaterThan(0);
+      expect(gpu.boostClock).toBeGreaterThan(0);
+      // o nome completo começa pela marca
+      expect(gpu.name.startsWith(gpu.brand)).toBe(true);
     }
   });
 
-  it('adjacentGpus forms a consistent chain in list order', () => {
-    const gpus = getAllGpus();
-    gpus.forEach((gpu, i) => {
-      expect(gpu.adjacentGpus.stepDown).toBe(i > 0 ? gpus[i - 1].slug : '');
-      expect(gpu.adjacentGpus.stepUp).toBe(i < gpus.length - 1 ? gpus[i + 1].slug : '');
-    });
+  it('a non-official recommended PSU always cites where it came from', () => {
+    for (const gpu of getAllGpus()) {
+      if (gpu.psuSource) expect(gpu.psuSource.url).toMatch(/^https:\/\//);
+      expect(gpu.recommendedPsu).toBeGreaterThan(0);
+    }
   });
 
   it('average FPS drops as resolution goes up', () => {
@@ -79,19 +76,43 @@ describe('getAllGpus', () => {
     }
   });
 
-  it('memory bandwidth matches the official bus width for each memory type', () => {
-    // GDDR7 nos modelos da série 50 roda a 28-30 Gbps; GDDR6 da 5050 a 20 Gbps.
+  it('memory bandwidth matches the bus width and a real speed for each memory type', () => {
+    // Velocidades (Gbps) existentes em cada tipo de memória nessas gerações.
+    const speeds: Record<string, [number, number]> = { GDDR6: [17, 20], GDDR6X: [21, 23], GDDR7: [28, 30] };
     for (const gpu of getAllGpus()) {
       const gbps = (gpu.memoryBandwidth * 8) / gpu.memoryBus;
-      if (gpu.vramType === 'GDDR6') expect(gbps).toBe(20);
-      else expect(gbps).toBeGreaterThanOrEqual(28);
+      const [min, max] = speeds[gpu.vramType];
+      expect(gbps).toBeGreaterThanOrEqual(min);
+      expect(gbps).toBeLessThanOrEqual(max + 0.01);
     }
   });
 
   it('documents the data sources', () => {
-    expect(gpuData.sources.specs.url).toMatch(/^https:\/\/www\.nvidia\.com\//);
+    expect(gpuData.sources.specs.NVIDIA.url).toMatch(/^https:\/\/www\.nvidia\.com\//);
+    // toda marca presente no catálogo tem a fonte das especificações documentada
+    for (const brand of new Set(getAllGpus().map((g) => g.brand))) {
+      expect(specsSources[brand]?.url).toMatch(/^https:\/\//);
+    }
     expect(gpuData.sources.benchmarks.url).toMatch(/^https:\/\/www\.techpowerup\.com\//);
     expect(gpuData.sources.benchmarks.testSystem).toBeTruthy();
+  });
+});
+
+describe('getAdjacentGpus', () => {
+  it('links each GPU to its neighbours in catalog order', () => {
+    const gpus = getAllGpus();
+    gpus.forEach((gpu, i) => {
+      const { stepDown, stepUp } = getAdjacentGpus(gpu.slug);
+      expect(stepDown?.slug).toBe(gpus[i - 1]?.slug);
+      expect(stepUp?.slug).toBe(gpus[i + 1]?.slug);
+    });
+  });
+
+  it('weakest has no step down, strongest has no step up, unknown slug has none', () => {
+    const gpus = getAllGpus();
+    expect(getAdjacentGpus(gpus[0].slug).stepDown).toBeUndefined();
+    expect(getAdjacentGpus(gpus[gpus.length - 1].slug).stepUp).toBeUndefined();
+    expect(getAdjacentGpus('rtx-9999')).toEqual({});
   });
 });
 

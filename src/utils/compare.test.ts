@@ -57,8 +57,58 @@ describe('compareSpecs', () => {
     expect(row(specs, 'hdmi').cells.every((c) => c.diffPct === undefined)).toBe(true);
   });
 
-  it('formata números no padrão brasileiro', () => {
-    expect(row(specs, 'cudaCores').cells[0].text).toBe('6.144');
+  it('formata números no padrão brasileiro, com o nome das unidades da marca', () => {
+    expect(row(specs, 'shaderUnits').cells[0].text).toBe('6.144 CUDA cores');
+  });
+
+  it('entre placas da mesma marca, unidades de processamento e clocks têm vencedor', () => {
+    expect(row(specs, 'shaderUnits').cells.map((c) => c.isBest)).toEqual([false, false, true]);
+    expect(row(specs, 'boostClock').better).toBe('higher');
+  });
+
+  it('linha que nenhuma placa tem some (clock de jogo só existe na AMD)', () => {
+    expect(specs.flatMap((g) => g.rows).some((r) => r.key === 'gameClock')).toBe(false);
+  });
+
+  it('consumo mostra a sigla da marca (TGP na NVIDIA)', () => {
+    expect(row(specs, 'tdp').cells[0].text).toBe('250 W (TGP)');
+  });
+});
+
+describe('compareSpecs entre marcas', () => {
+  // Placa AMD fictícia, só para testar as regras entre marcas.
+  const amd = {
+    ...trio[0],
+    slug: 'amd-teste',
+    shortName: 'RX Teste',
+    brand: 'AMD' as const,
+    shaderUnits: 4096,
+    baseClock: undefined,
+    gameClock: 2400,
+    boostClock: 2970,
+    displayOutputs: { hdmi: '2.1b', displayPort: '2.1a' },
+  };
+  const mixed = [trio[0], amd];
+  const specs = compareSpecs(mixed);
+
+  it('unidades de processamento e clocks viram só informativos (sem vencedor nem %)', () => {
+    for (const key of ['shaderUnits', 'boostClock', 'baseClock', 'gameClock']) {
+      const r = row(specs, key);
+      expect(r.better).toBe('none');
+      expect(r.cells.every((c) => !c.isBest && c.diffPct === undefined)).toBe(true);
+    }
+    expect(row(specs, 'shaderUnits').cells.map((c) => c.text)).toEqual(['6.144 CUDA cores', '4.096 Stream processors']);
+  });
+
+  it('valor ausente aparece como "—" e saídas não informadas como "Varia por modelo"', () => {
+    expect(row(specs, 'baseClock').cells[1].text).toBe('—');
+    expect(row(specs, 'gameClock').cells[0].text).toBe('—');
+    expect(row(specs, 'totalOutputs').cells[1].text).toBe('Varia por modelo');
+  });
+
+  it('memória e consumo continuam com vencedor entre marcas', () => {
+    expect(row(specs, 'memoryBandwidth').better).toBe('higher');
+    expect(row(specs, 'tdp').cells[1].text).toBe('250 W (TBP)');
   });
 });
 
