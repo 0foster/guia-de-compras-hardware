@@ -6,6 +6,7 @@ import FilterPanel from '../components/filter/FilterPanel.astro';
 import GpuCard from '../components/gpu/GpuCard.astro';
 import WebsiteSchema from '../components/seo/WebsiteSchema.astro';
 import CompareTray from '../components/compare/CompareTray.astro';
+import AssistantPanel from '../components/assistant/AssistantPanel.astro';
 import { getAllGpus } from '../utils/gpu';
 import { buildCatalog } from '../utils/catalog';
 
@@ -62,7 +63,7 @@ const catalog = buildCatalog();
       </div>
 
       <!-- Main Content (Results) -->
-      <main class="flex-1 p-4 lg:p-6">
+      <main class="min-w-0 flex-1 p-4 lg:p-6">
         <div class="mb-6">
           <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Placas de Vídeo</h1>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -70,17 +71,19 @@ const catalog = buildCatalog();
           </p>
         </div>
 
+        <AssistantPanel />
+
         <!-- Barra de resultados: contador, filtros ativos e ordenação -->
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <p data-filter-role="results-count" class="text-sm text-gray-600 dark:text-gray-400" aria-live="polite">
             <span class="font-semibold text-gray-900 dark:text-gray-100">{gpus.length}</span> placas
           </p>
-          <label class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-            Ordenar por
+          <label class="flex w-full min-w-0 items-center gap-2 text-sm text-gray-600 sm:w-auto dark:text-gray-400">
+            <span class="shrink-0">Ordenar por</span>
             <select
               data-filter="sort"
               data-default=""
-              class="rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-base sm:text-sm text-gray-900 focus:border-[var(--color-brand-red)] focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+              class="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-base sm:text-sm text-gray-900 focus:border-[var(--color-brand-red)] focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
             >
               <option value="">Automática (mais adequada ao seu monitor)</option>
               <option value="catalog">Da mais simples à mais forte</option>
