@@ -1,0 +1,188 @@
+---
+/**
+ * Painel "Qual placa comprar?" na home: uma pergunta por vez e, no fim, a
+ * recomendação (regras em docs/assistente-regras.md, lógica em
+ * src/utils/assistant.ts). Os passos são renderizados aqui; o
+ * assistant-panel.ts cuida da navegação e monta o resultado no navegador.
+ */
+import { buildCatalog } from '../../utils/catalog';
+import { getCategories, getGames } from '../../utils/games';
+import { CASE_LABELS, CPU_LABELS, PSU_CHOICES, currentGpuOptions, type ReferenceGpu } from '../../utils/assistant';
+import referenceData from '../../data/reference-gpus.json';
+
+const catalog = buildCatalog();
+const refs = referenceData.gpus as ReferenceGpu[];
+const gpuGroups = currentGpuOptions(catalog, refs);
+const categories = getCategories();
+const gamesByCategory = categories.map((c) => ({
+  category: c,
+  games: getGames()
+    .filter((g) => g.category === c.slug)
+    .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
+}));
+
+const optionClass =
+  'flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-gray-800 transition-colors hover:border-gray-400 has-[:checked]:border-[var(--color-brand-red)] has-[:checked]:bg-red-50 dark:border-gray-800 dark:text-gray-200 dark:has-[:checked]:bg-red-950/40';
+const inputClass = 'h-4 w-4 accent-[var(--color-brand-red)]';
+const hint = 'text-xs text-gray-500 dark:text-gray-400';
+
+const steps = [
+  { key: 'resolution', title: 'Qual a resolução do seu monitor?', optional: false },
+  { key: 'hz', title: 'E a taxa de atualização?', optional: false },
+  { key: 'play', title: 'O que você joga?', optional: false },
+  { key: 'current', title: 'Qual a sua placa de vídeo hoje?', optional: true },
+  { key: 'psu', title: 'Qual a potência da sua fonte?', optional: true },
+  { key: 'cpu', title: 'Qual o seu processador?', optional: true },
+  { key: 'case', title: 'Qual o tamanho do seu gabinete?', optional: true },
+];
+---
+
+<section id="assistente" class="mb-6 scroll-mt-20 rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900" data-assistant>
+  <!-- Chamada (fechado) -->
+  <div class="flex flex-wrap items-center justify-between gap-3 p-4" data-assistant-intro>
+    <div>
+      <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Não sabe qual escolher?</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400">Responda até 7 perguntas rápidas sobre o seu monitor, seus jogos e seu PC e veja a placa indicada para você.</p>
+    </div>
+    <button type="button" data-assistant-action="start" class="rounded-lg bg-[var(--color-brand-red)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">
+      Qual placa comprar?
+    </button>
+  </div>
+
+  <!-- Perguntas -->
+  <form class="hidden border-t border-gray-200 p-4 dark:border-gray-800" data-assistant-form novalidate>
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400" data-assistant-progress aria-live="polite"></p>
+      <button type="button" data-assistant-action="close" class="text-xs text-gray-500 underline hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200">Fechar</button>
+    </div>
+    <div class="mb-4 h-1.5 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
+      <div class="h-full rounded-full bg-[var(--color-brand-red)] transition-all" style="width: 0%" data-assistant-bar></div>
+    </div>
+
+    {steps.map((step, i) => (
+      <fieldset class="hidden" data-step={i} data-step-key={step.key} data-optional={step.optional ? 'true' : 'false'}>
+        <legend class="mb-3 text-lg font-bold text-gray-900 dark:text-gray-100">{step.title}</legend>
+
+        {step.key === 'resolution' && (
+          <div class="grid gap-2 sm:grid-cols-4">
+            {['1080p', '1440p', '4K'].map((r) => (
+              <label class={optionClass}><input type="radio" name="a-resolution" value={r} class={inputClass} />{r}</label>
+            ))}
+            <label class={optionClass}><input type="radio" name="a-resolution" value="" class={inputClass} checked />Não sei</label>
+          </div>
+        )}
+
+        {step.key === 'hz' && (
+          <>
+            <div class="grid gap-2 sm:grid-cols-4">
+              {[60, 144, 240].map((hz) => (
+                <label class={optionClass}><input type="radio" name="a-hz" value={String(hz)} class={inputClass} />{hz} Hz</label>
+              ))}
+              <label class={optionClass}><input type="radio" name="a-hz" value="" class={inputClass} checked />Não sei</label>
+            </div>
+            <p class={`mt-2 ${hint}`}>Sem a taxa, consideramos 60 Hz.</p>
+          </>
+        )}
+
+        {step.key === 'play' && (
+          <>
+            <div class="grid gap-2 sm:grid-cols-3">
+              <label class={optionClass}><input type="radio" name="a-category" value="" class={inputClass} checked />Um pouco de tudo</label>
+              {categories.map((c) => (
+                <label class={optionClass}><input type="radio" name="a-category" value={c.slug} class={inputClass} />{c.name}</label>
+              ))}
+            </div>
+            <details class="mt-3 rounded-lg border border-gray-200 dark:border-gray-800">
+              <summary class="cursor-pointer px-3 py-2 text-sm text-gray-700 dark:text-gray-300">Ou escolha jogos específicos <span class="text-gray-400" data-assistant-games-count></span></summary>
+              <div class="max-h-64 space-y-3 overflow-y-auto border-t border-gray-200 px-3 py-2 dark:border-gray-800">
+                {gamesByCategory.map(({ category, games }) => (
+                  <div>
+                    <p class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400">{category.name}</p>
+                    <div class="grid gap-1.5 sm:grid-cols-2">
+                      {games.map((g) => (
+                        <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300"><input type="checkbox" name="a-games" value={g.slug} class={inputClass} />{g.name}</label>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </details>
+            <p class={`mt-2 ${hint}`}>Com jogos escolhidos, vale a média deles.</p>
+          </>
+        )}
+
+        {step.key === 'current' && (
+          <>
+            <label for="a-current" class="sr-only">Sua placa de vídeo</label>
+            <select id="a-current" name="a-current" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 sm:text-sm dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100">
+              <option value="">Pular esta pergunta</option>
+              <option value="none">Não tenho placa de vídeo / PC novo</option>
+              <option value="other">Outra que não está na lista</option>
+              {gpuGroups.map((group) => (
+                <optgroup label={group.brand}>
+                  {group.options.map((o) => <option value={o.slug}>{o.shortName}</option>)}
+                </optgroup>
+              ))}
+            </select>
+            <p class={`mt-2 ${hint}`}>Com a sua placa, mostramos quanto cada opção é mais rápida e só recomendamos trocas de pelo menos +25%.</p>
+          </>
+        )}
+
+        {step.key === 'psu' && (
+          <>
+            <div class="grid gap-2 grid-cols-2 sm:grid-cols-5">
+              {PSU_CHOICES.map((w) => (
+                <label class={optionClass}><input type="radio" name="a-psu" value={String(w)} class={inputClass} />{w} W</label>
+              ))}
+              <label class={optionClass}><input type="radio" name="a-psu" value="" class={inputClass} checked />Não sei</label>
+            </div>
+            <p class={`mt-2 ${hint}`}>A potência fica na etiqueta da fonte. Placas que pedem mais do que a sua ficam de fora.</p>
+          </>
+        )}
+
+        {step.key === 'cpu' && (
+          <>
+            <div class="grid gap-2 sm:grid-cols-2">
+              {(Object.keys(CPU_LABELS) as (keyof typeof CPU_LABELS)[]).map((k) => (
+                <label class={optionClass}>
+                  <input type="radio" name="a-cpu" value={k} class={inputClass} />
+                  <span><span class="font-medium">{CPU_LABELS[k].label}</span><span class={`block ${hint}`}>{CPU_LABELS[k].examples}</span></span>
+                </label>
+              ))}
+              <label class={optionClass}><input type="radio" name="a-cpu" value="" class={inputClass} checked />Não sei</label>
+            </div>
+            <p class={`mt-2 ${hint}`}>Serve só para avisar se o processador pode limitar a placa; não temos números de gargalo.</p>
+          </>
+        )}
+
+        {step.key === 'case' && (
+          <>
+            <div class="grid gap-2 sm:grid-cols-4">
+              {(Object.keys(CASE_LABELS) as (keyof typeof CASE_LABELS)[]).map((k) => (
+                <label class={optionClass}><input type="radio" name="a-case" value={k} class={inputClass} />{CASE_LABELS[k]}</label>
+              ))}
+              <label class={optionClass}><input type="radio" name="a-case" value="" class={inputClass} checked />Não sei</label>
+            </div>
+            <p class={`mt-2 ${hint}`}>Serve só para avisar sobre placas grandes; o tamanho varia de modelo para modelo.</p>
+          </>
+        )}
+      </fieldset>
+    ))}
+
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" data-assistant-action="back" class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-100 disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">Voltar</button>
+      <div class="flex gap-2">
+        <button type="button" data-assistant-action="skip" class="rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-600 underline hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100">Pular</button>
+        <button type="button" data-assistant-action="next" class="rounded-lg bg-[var(--color-brand-red)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">Próxima</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Resultado -->
+  <div class="hidden border-t border-gray-200 p-4 dark:border-gray-800" data-assistant-output aria-live="polite"></div>
+</section>
+
+<script is:inline define:vars={{ refs }}>
+  window.__REFERENCE_GPUS__ = refs;
+</script>
+<script src="./assistant-panel.ts"></script>

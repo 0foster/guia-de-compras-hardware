@@ -13,6 +13,8 @@ import { BRANDS } from './brands';
 
 /** Ganho mínimo sobre a placa atual para uma placa ser recomendada (+25%). */
 export const MIN_UPGRADE_GAIN = 0.25;
+/** A alternativa "mais forte" precisa render pelo menos isto a mais que a recomendada (+10%). */
+export const STRONGER_MIN_GAIN = 0.1;
 /** Monitor considerado quando o visitante não sabe a resolução. */
 export const ASSUMED_RESOLUTION: Resolution = '1080p';
 /** Opções de fonte (W) oferecidas na pergunta. */
@@ -244,9 +246,9 @@ export function runAssistant(a: Answers, catalog: Catalog, refs: ReferenceGpu[])
 
   const chosen = rec.evaluation;
   const alternatives: AssistantResult['alternatives'] = [];
-  // Mais forte: a próxima acima da escolhida, de preferência de outra marca.
+  // Mais forte: a próxima pelo menos 10% acima da escolhida, de preferência de outra marca.
   const stronger = results
-    .filter((e) => e.metric.value > chosen.metric.value)
+    .filter((e) => e.metric.value >= chosen.metric.value * (1 + STRONGER_MIN_GAIN))
     .sort((x, y) => x.metric.value - y.metric.value);
   const strongerPick = stronger.find((e) => e.gpu.brand !== chosen.gpu.brand) ?? stronger[0];
   if (strongerPick) alternatives.push({ reason: 'stronger', pick: pickOf(strongerPick) });

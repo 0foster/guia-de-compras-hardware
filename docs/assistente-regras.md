@@ -47,7 +47,7 @@ O tamanho varia por fabricante e modelo, então não prometemos que cabe. Alerta
 ## Resultado
 1. Placa recomendada, com a situação no monitor e o FPS na métrica escolhida.
 2. Por quê: os mesmos motivos do motor (monitor, fonte) e o ganho sobre a atual ("da RTX 3060 para a RX 9070: +144% em 1440p", pelas médias de 46,9 e 114,3 FPS).
-3. Até duas alternativas: uma mais forte (a próxima que aproveita, de outra marca se houver) e, se existir, a de melhor FPS por watt.
+3. Até duas alternativas: uma mais forte (a próxima com pelo menos +10% de FPS sobre a recomendada, de outra marca se houver) e, se existir, a de melhor FPS por watt.
 4. Alertas (processador, gabinete, fonte não informada).
 5. Botão "Ver todas as opções" → `/?<filtros>`; botão "Comparar" com as alternativas → `/comparar?gpus=…`.
 

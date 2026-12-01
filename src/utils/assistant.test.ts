@@ -125,12 +125,13 @@ describe('runAssistant', () => {
     expect(r.alerts.map((a) => a.key)).toContain('current-unknown');
   });
 
-  it('alternativa mais forte: a próxima acima, de preferência de outra marca', () => {
-    // 1440p 60 Hz: a recomendada é a RTX 5060; a próxima acima de outra marca é a RX 9060 XT 8 GB.
+  it('alternativa mais forte: a próxima com pelo menos +10%, de preferência de outra marca', () => {
+    // 1440p 60 Hz: a recomendada é a RTX 5060 (65,6 FPS); a RX 9060 XT 8 GB (+5%) é pouco;
+    // a primeira de outra marca com +10% ou mais é a RX 7700 XT (76,9 FPS).
     const r = run({ resolution: '1440p', refreshRate: 60 });
     expect(r.pick!.evaluation.gpu.slug).toBe('rtx-5060');
     const stronger = r.alternatives.find((a) => a.reason === 'stronger')!;
-    expect(stronger.pick.evaluation.gpu.slug).toBe('rx-9060-xt-8gb');
+    expect(stronger.pick.evaluation.gpu.slug).toBe('rx-7700-xt');
     expect(r.alternatives.length).toBeLessThanOrEqual(2);
   });
 

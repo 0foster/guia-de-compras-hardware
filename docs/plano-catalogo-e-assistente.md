@@ -36,7 +36,7 @@ Fora por falta de dados na fonte: Arc B570, A750, A580, A380; RX 9060 (sem XT).
   - ~~*Placa-mãe (PCIe)*~~: retirado (sem fonte acessível para as linhas PCIe de todas as placas).
   - *Gabinete:* o tamanho varia por fabricante; alerta geral para placas grandes (topo de linha), pedindo para conferir o modelo.
 - [x] **A2. Lógica do assistente** (concluído em 01/12/2026: `src/utils/assistant.ts`, 23 testes) (pura, testada), em cima do motor de critérios: respostas → critérios + ganho sobre a placa atual + alertas.
-- [ ] **A3. Painel na home.** Perguntas uma de cada vez, que preenchem os filtros; resultado com a placa recomendada, o porquê, o ganho sobre a placa atual e os alertas.
+- [x] **A3. Painel na home.** Concluído em 01/12/2026 (link direto: `/#assistente`). Perguntas uma de cada vez, que preenchem os filtros; resultado com a placa recomendada, o porquê, o ganho sobre a placa atual e os alertas.
 
 ## Ordem
 C1 → C2 → C3 → C4 → C5 → A1 → A2 → A3. O assistente vem depois para já nascer recomendando entre todas as marcas.
