@@ -8,7 +8,7 @@ O assistente é um painel na home que faz uma pergunta por vez e, no fim, mostra
 
 | # | Pergunta | Opções | Obrigatória? | Vira o quê |
 |---|---|---|---|---|
-| 1 | Qual a resolução do seu monitor? | 1080p, 1440p, 4K, Não sei | Sim | `resolution` |
+| 1 | Qual a resolução do seu monitor? | 1080p, 1440p, 4K, Não sei | Sim | `resolution` (não sei = 1080p, com aviso no resultado) |
 | 2 | E a taxa de atualização? | 60, 144, 240 Hz, Não sei | Sim | `refreshRate` (não sei = 60 Hz, como no filtro) |
 | 3 | O que você joga? | Escolher jogos, Escolher um tipo, Um pouco de tudo | Sim | `games` ou `category` (ou nada = média dos 24) |
 | 4 | Qual a sua placa de vídeo hoje? | Lista (ver abaixo), Outra que não está na lista, Não tenho / PC novo | Não | ganho sobre a atual e corte das iguais ou piores |

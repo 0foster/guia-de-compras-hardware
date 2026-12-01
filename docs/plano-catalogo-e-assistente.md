@@ -35,7 +35,7 @@ Fora por falta de dados na fonte: Arc B570, A750, A580, A380; RX 9060 (sem XT).
   - *Processador:* sem dados de gargalo; só alerta genérico quando a combinação sugere risco (ex.: processador antigo com placa topo de linha), sem prometer números.
   - ~~*Placa-mãe (PCIe)*~~: retirado (sem fonte acessível para as linhas PCIe de todas as placas).
   - *Gabinete:* o tamanho varia por fabricante; alerta geral para placas grandes (topo de linha), pedindo para conferir o modelo.
-- [ ] **A2. Lógica do assistente** (pura, testada), em cima do motor de critérios: respostas → critérios + ganho sobre a placa atual + alertas.
+- [x] **A2. Lógica do assistente** (concluído em 01/12/2026: `src/utils/assistant.ts`, 23 testes) (pura, testada), em cima do motor de critérios: respostas → critérios + ganho sobre a placa atual + alertas.
 - [ ] **A3. Painel na home.** Perguntas uma de cada vez, que preenchem os filtros; resultado com a placa recomendada, o porquê, o ganho sobre a placa atual e os alertas.
 
 ## Ordem
