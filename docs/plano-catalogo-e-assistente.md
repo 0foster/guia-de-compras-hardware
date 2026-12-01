@@ -29,7 +29,7 @@ Fora por falta de dados na fonte: Arc B570, A750, A580, A380; RX 9060 (sem XT).
 - [x] **C5. Textos.** Concluído em 29/11/2026. Resumos "Vale a pena?" e descrições das 23 placas novas, escritos a partir dos números medidos.
 
 ## Etapas — assistente (painel na home)
-- [ ] **A1. Regras de cada pergunta.**
+- [x] **A1. Regras de cada pergunta.** Concluído em 01/12/2026: regras em `docs/assistente-regras.md`; 9 placas antigas (RTX 20/30, RX 6000) em `src/data/reference-gpus.json` para o ganho sobre a placa atual; corte de +25%.
   - *Placa atual:* se estiver no catálogo, mostra o ganho de desempenho de cada opção sobre ela (ex.: "da RTX 4060 para a RTX 5070: +X% em 1440p") e não recomenda placas iguais ou piores.
   - *Fonte:* elimina as placas cuja fonte recomendada não cabe (já existe no motor).
   - *Processador:* sem dados de gargalo; só alerta genérico quando a combinação sugere risco (ex.: processador antigo com placa topo de linha), sem prometer números.
